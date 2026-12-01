@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animal Champions: Bigger, faster, better!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF7EA; --card:#FFFFFF; --ink:#22302A; --muted:#5F6B62; --line:#EADFC9;
+  --jg:#2F8F5B; --jg2:#1F6B42; --jgL:#DDF2E3;
+  --sun:#FFC93C; --sun2:#C98F00; --sunL:#FFF3C9;
+  --co:#F2683C; --co2:#C24A20; --coL:#FFE3D6;
+  --be:#D94F70; --beL:#FBE1E9;
+  --sk:#3BA7D9; --sk2:#1C7CA8; --skL:#DDF1FA;
+  --li:#6E5BB8; --li2:#4F3E9A; --liL:#ECE8FA;
+  --ok:#2E8B3A; --bad:#C2453B;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:19px;line-height:1.5;background-color:var(--bg);
+  background-image:radial-gradient(circle at 20px 20px,rgba(47,143,91,.08) 6px,transparent 7px),radial-gradient(circle at 60px 64px,rgba(242,104,60,.07) 5px,transparent 6px);background-size:84px 84px}
+h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;margin:0;font-weight:800;line-height:1.15}
+button,select,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--jg2);padding:10px 16px 12px;box-shadow:0 6px 0 0 var(--sun)}
+header::after{content:'';position:absolute;left:0;right:0;bottom:-12px;height:6px;background:repeating-linear-gradient(90deg,var(--co) 0 22px,var(--sun) 22px 44px)}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:1140px;margin:0 auto}
+.bar h1{font-size:27px;flex:1;min-width:240px;color:#fff}
+.bar h1 small{display:block;font-family:'Atkinson Hyperlegible';font-weight:400;font-size:14px;color:#BFE6CC}
+.hb{border:0;border-radius:999px;padding:7px 13px;background:#fff;color:var(--jg2);font-weight:700;font-size:15px;text-decoration:none}
+.hb:hover{background:var(--sunL)}
+#coinBox{background:var(--sun);color:#4A3500}
+#coinBox.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.25) rotate(-8deg)}}
+#squadBar{display:flex;gap:3px;background:rgba(255,255,255,.12);border-radius:999px;padding:3px 10px;font-size:22px}
+#squadBar:empty{display:none}
+nav#pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:1140px;margin:12px auto 0}
+nav#pills button{width:40px;height:40px;border:0;border-radius:50% 50% 46% 46%;background:#3C7D58;color:#fff;font-family:'Baloo 2';font-weight:800;font-size:16px;position:relative;transition:transform .15s}
+nav#pills button::before{content:'';position:absolute;top:-9px;left:50%;width:28px;height:10px;transform:translateX(-50%);background:radial-gradient(circle at 4px 5px,#3C7D58 4px,transparent 5px),radial-gradient(circle at 14px 3px,#3C7D58 4px,transparent 5px),radial-gradient(circle at 24px 5px,#3C7D58 4px,transparent 5px)}
+nav#pills button.done{background:var(--sun);color:#4A3500}
+nav#pills button.done::before{background:radial-gradient(circle at 4px 5px,var(--sun) 4px,transparent 5px),radial-gradient(circle at 14px 3px,var(--sun) 4px,transparent 5px),radial-gradient(circle at 24px 5px,var(--sun) 4px,transparent 5px)}
+nav#pills button.on{background:var(--co);transform:scale(1.15)}
+nav#pills button.on::before{background:radial-gradient(circle at 4px 5px,var(--co) 4px,transparent 5px),radial-gradient(circle at 14px 3px,var(--co) 4px,transparent 5px),radial-gradient(circle at 24px 5px,var(--co) 4px,transparent 5px)}
+/* main */
+main{max-width:1140px;margin:0 auto;padding:30px 16px 120px}
+.page{display:none;animation:fade .35s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:24px;padding:18px 22px;margin-bottom:18px;box-shadow:0 5px 0 var(--line)}
+.head{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(115deg,#fff 58%,var(--jgL) 100%);border:3px solid var(--jg)}
+.pnum{flex:none;width:62px;height:62px;border-radius:50%;background:var(--co);color:#fff;display:grid;place-items:center;font-family:'Baloo 2';font-weight:800;font-size:28px;box-shadow:0 4px 0 var(--co2)}
+.stage{font-family:'Baloo 2';font-weight:700;font-size:14px;letter-spacing:.08em;color:var(--li);display:block;text-transform:uppercase}
+.head h2{font-size:31px;color:var(--jg2)}
+.uk{color:var(--muted);font-size:16px;margin:4px 0 0}
+.uk::before{content:'🇺🇦 '}
+.ukx{color:var(--muted);font-size:16px}
+.skills{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.skills span{font-size:13px;background:var(--liL);color:var(--li2);border-radius:999px;padding:3px 11px;font-weight:700}
+.fact{background:var(--sunL);border:3px dotted var(--sun2);border-radius:22px;padding:12px 16px;margin:14px 0;display:flex;gap:12px;align-items:center}
+.fact b.t{font-family:'Baloo 2';color:var(--co2);font-size:22px}
+.say{border:0;background:var(--skL);border-radius:50%;width:38px;height:38px;font-size:17px;flex:none;vertical-align:middle}
+.say:hover{background:var(--sk);color:#fff}
+.btn{border:0;border-radius:999px;padding:10px 20px;font-weight:700;background:var(--jg);color:#fff;box-shadow:0 5px 0 var(--jg2)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--jg2)}
+.btn.alt{background:var(--skL);color:var(--sk2);box-shadow:0 5px 0 #A9D7EC}
+.btn.co{background:var(--co);box-shadow:0 5px 0 var(--co2)}
+.btn.li{background:var(--li);box-shadow:0 5px 0 var(--li2)}
+.btn.small{padding:5px 13px;font-size:15px}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.c{justify-content:center}
+.big{font-size:22px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.counter{font-family:'Baloo 2';font-weight:800;font-size:16px;background:var(--co);color:#fff;border-radius:999px;padding:3px 12px;display:inline-block}
+.foot{position:fixed;left:0;right:0;bottom:0;background:rgba(31,107,66,.97);padding:10px 16px;z-index:15;border-top:5px solid var(--sun)}
+.foot .in{max-width:1140px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.foot .btn{font-size:20px;padding:12px 26px}
+.foot .btn.next{background:var(--sun);color:#4A3500;box-shadow:0 5px 0 var(--sun2)}
+#pageLabel{font-weight:700;color:#fff;text-align:center;font-size:15px}
+h3.t{color:var(--co2);margin-bottom:6px;font-size:24px}
+.cando{list-style:none;padding:0;margin:0}
+.cando li{margin:8px 0}
+.cando li::before{content:'🐾 '}
+.frames{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.frames span,.frames button{background:var(--skL);border:0;border-radius:999px;padding:5px 13px;font-weight:700;color:var(--sk2);font-size:16px}
+.frames .o{background:var(--coL);color:var(--co2)}
+.bubble{position:relative;background:#fff;border:3px solid var(--jg);border-radius:20px;padding:10px 16px;font-size:22px;font-weight:700;margin:6px 0 14px}
+.bubble::after{content:'';position:absolute;left:30px;bottom:-15px;border:12px solid transparent;border-top-color:var(--jg);border-bottom:0}
+.status{background:#fff;border:3px dashed var(--li);border-radius:16px;padding:8px 14px;margin:10px 0;font-weight:700}
+details{border:3px solid var(--line);border-radius:16px;padding:8px 14px;margin:8px 0;background:#fff}
+summary{font-weight:700;cursor:pointer;color:var(--li2)}
+details.hint{border-color:var(--li);background:var(--liL)}
+/* warm-up */
+.wu{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start}
+.pickgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.pk{border:3px solid transparent;background:#fff;border-radius:18px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;font-weight:700;font-size:14px;box-shadow:0 3px 0 var(--line)}
+.pk .e{font-size:40px;line-height:1.15}
+.pk.on{border-color:var(--co);background:var(--coL)}
+.pk:hover{transform:translateY(-3px)}
+.slots{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.slot{border:3px solid var(--line);background:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:15px}
+.slot.on{border-color:var(--li);background:var(--liL)}
+.slot.made{border-color:var(--jg)}
+.maker input{border:3px solid var(--line);border-radius:999px;padding:6px 14px;width:100%;max-width:240px;font-weight:700}
+.hero{display:flex;gap:14px;align-items:center;background:var(--sunL);border-radius:20px;padding:12px 16px;margin-top:10px}
+.hero .e{font-size:60px;line-height:1}
+.hero .s{font-size:22px;font-weight:700;flex:1}
+.vs{display:flex;align-items:center;justify-content:center;gap:16px;font-size:64px;margin:6px 0}
+.vs b{font-family:'Baloo 2';font-size:30px;color:var(--co)}
+/* options */
+.opt{border:3px solid var(--line);background:#FFFDF8;border-radius:999px;padding:4px 15px;font-weight:700;font-size:18px;margin:3px}
+.opt:hover{background:var(--skL)}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{background:#FDE5E2;border-color:var(--bad)}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.opts{display:inline}
+.opts.done .opt:not(.ok){opacity:.3}
+select.gap{border:3px dashed var(--co);border-radius:12px;padding:4px 8px;background:#FFF6F1;font-weight:700;font-size:18px;max-width:100%}
+select.gap.ok{border:3px solid var(--ok);background:#E5F6E8;color:#1D5A27}
+select.gap.bad{border-color:var(--bad);background:#FFF0EE}
+ol.items{padding:0;margin:0;counter-reset:it}
+ol.items>li{list-style:none;counter-increment:it;background:#fff;border:3px solid var(--line);border-radius:18px;padding:12px 14px 12px 60px;margin:10px 0;position:relative;font-size:20px}
+ol.items>li::before{content:counter(it);position:absolute;left:12px;top:11px;width:36px;height:36px;border-radius:50%;background:var(--jg);color:#fff;display:grid;place-items:center;font-family:'Baloo 2';font-weight:800}
+ol.items>li.solved{border-color:var(--jg);background:#F2FBF4}
+ol.items>li.solved::before{background:var(--sun);color:#4A3500}
+/* map */
+.map{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;background:linear-gradient(#CDEBF6,#FFF3D6 55%,#BFE29A 55%);border-radius:24px;padding:18px}
+.mstop{border:0;background:#fff;border-radius:18px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700;font-size:13px;line-height:1.2;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.mstop .e{font-size:34px}
+.mstop:hover{transform:translateY(-3px)}
+.helpc{background:var(--liL);border:3px solid var(--li);border-radius:20px;padding:12px 16px}
+.helpc li{margin:6px 0;display:flex;gap:8px;align-items:center}
+/* tiles */
+.tg{display:grid;grid-template-columns:minmax(300px,1.2fr) 1fr;gap:18px;align-items:start}
+.tilewrap{position:relative;border-radius:24px;overflow:hidden;border:4px solid var(--jg2)}
+.tpic{aspect-ratio:1;container-type:inline-size;display:grid;place-items:center;background:linear-gradient(#CDEBF6,#FFF3D6 70%,#BFE29A 70%);position:relative}
+.tpic .e{font-size:56cqw;line-height:1}
+.tpic .cap{position:absolute;left:0;right:0;bottom:4%;text-align:center;font-family:'Baloo 2';font-weight:800;font-size:8cqw;color:var(--jg2)}
+.tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:4px;padding:4px;z-index:5}
+.tile{border:0;border-radius:16px;font-family:'Baloo 2';font-weight:800;font-size:30px;color:#fff;background:var(--c);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18);transition:transform .45s,opacity .45s}
+.tile:hover{filter:brightness(1.08)}
+.tile.open{transform:scale(.1) rotate(-120deg);opacity:0;pointer-events:none}
+.goal{height:22px;background:#fff;border:3px solid var(--jg2);border-radius:999px;overflow:hidden;margin:6px 0}
+.goal i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--sun) 0 14px,#FFDB73 14px 28px);transition:width .5s}
+.sqchips{display:flex;flex-wrap:wrap;gap:6px}
+.sqchip{border:3px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px;font-weight:700}
+.sqchip.said{border-color:var(--jg);background:var(--jgL)}
+/* flip cards */
+.deckbtn{border:3px solid var(--jg);background:#fff;color:var(--jg2);border-radius:999px;padding:6px 15px;font-weight:700}
+.deckbtn.on{background:var(--jg);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}
+.flip{perspective:900px;height:200px;cursor:pointer;outline:none}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.flipped .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;text-align:center;background:#fff;box-shadow:0 5px 0 var(--line);border:3px solid var(--line)}
+.front .emo{font-size:60px;line-height:1.1}
+.front b{font-size:20px}
+.front .opp{font-size:14px;color:var(--muted)}
+.back{transform:rotateY(180deg);background:var(--sunL);border-color:var(--sun)}
+.ukb{font-size:18px;font-weight:700;color:var(--co2)}
+.ex{font-size:15px;color:var(--li2);font-weight:700}
+.add{border:0;border-radius:999px;background:var(--co);color:#fff;padding:5px 11px;font-size:13px;font-weight:700}
+.add.added{background:var(--ok)}
+.flip .say{position:absolute;top:6px;right:6px;width:32px;height:32px;font-size:14px;z-index:3}
+/* label + match + memo */
+.labgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.lab{background:#fff;border:3px solid var(--line);border-radius:20px;padding:10px;text-align:center}
+.lab .e{font-size:54px;display:block;line-height:1.2}
+.lab select{width:100%;margin-top:6px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mpic,.mword{border:3px solid var(--line);background:#fff;border-radius:16px;min-height:58px;display:flex;align-items:center;gap:10px;padding:6px 12px;font-weight:700;font-size:20px;position:relative;text-align:left}
+.mpic .emo{font-size:36px;line-height:1}
+.mpic.sel,.mword.sel{outline:4px solid var(--sun);transform:scale(1.02)}
+.mpic.done,.mword.done{border-color:var(--ok);background:#EDF9EF;cursor:default}
+.mpic .tag,.mword .tag{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;color:#fff;display:none;place-items:center;font-size:14px}
+.mpic.done .tag,.mword.done .tag{display:grid}
+.memo{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.mc{perspective:800px;height:120px;cursor:pointer}
+.mc-in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mc.up .mc-in,.mc.got .mc-in{transform:rotateY(180deg)}
+.mc .fc{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:19px;padding:6px;text-align:center}
+.mc .fc.bk{background:repeating-linear-gradient(135deg,var(--jg) 0 14px,var(--jg2) 14px 28px);color:#fff;font-family:'Baloo 2';font-size:40px}
+.mc .fc.ft{transform:rotateY(180deg);background:#fff;border:3px solid var(--line)}
+.mc.got .fc.ft{border-color:var(--ok);background:#EDF9EF}
+.mc .fc.ft .emo{font-size:44px}
+/* video */
+.vwrap{position:relative;border-radius:22px;overflow:hidden;background:#000;border:4px solid var(--jg2);box-shadow:0 6px 0 var(--line)}
+.vwrap video{display:block;width:100%;aspect-ratio:16/9;background:#000;cursor:pointer}
+.vcover{position:absolute;left:0;right:0;top:82.5%;height:16.5%;background:repeating-linear-gradient(135deg,var(--jg) 0 18px,var(--jg2) 18px 36px);display:grid;place-items:center;color:#fff;font-weight:700;font-size:clamp(13px,2.2vw,22px);pointer-events:none}
+.vbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.vprog{flex:1;min-width:140px;height:12px;background:#fff;border-radius:999px;overflow:hidden;border:2px solid var(--line);cursor:pointer}
+.vprog i{display:block;height:100%;width:0;background:var(--co)}
+.vtime{font-weight:700;font-size:15px;color:var(--muted);min-width:90px}
+.tog{border:3px solid var(--jg);background:#fff;color:var(--jg2);border-radius:999px;padding:5px 12px;font-weight:700;font-size:15px}
+.tog.on{background:var(--jg);color:#fff}
+.vtab{border:3px solid var(--li);background:#fff;color:var(--li2);border-radius:999px;padding:6px 14px;font-weight:700;margin:0 4px 6px 0}
+.vtab.on{background:var(--li);color:#fff}
+.tf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:3px solid var(--line);border-radius:16px;padding:8px 12px;margin:8px 0;font-size:19px}
+.tf .q{flex:1;min-width:200px}
+.tf button.tb{border:3px solid var(--line);background:#fff;border-radius:999px;padding:3px 14px;font-weight:700}
+.tf.right{border-color:var(--ok);background:#F1FAF2}
+.tf.right button.tb.pick{background:var(--ok);border-color:var(--ok);color:#fff}
+.tf .fixit{width:100%;color:var(--ok);font-weight:700;font-size:16px}
+.order{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.oc{border:3px solid var(--line);background:#fff;border-radius:18px;padding:10px;text-align:center;font-weight:700;font-size:16px;position:relative;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.oc .e{font-size:44px;line-height:1}
+.oc .n{position:absolute;top:-12px;left:-10px;width:36px;height:36px;border-radius:50%;background:var(--co);color:#fff;font-family:'Baloo 2';font-size:20px;display:none;place-items:center}
+.oc.set{border-color:var(--ok);background:#F1FAF2}
+.oc.set .n{display:grid}
+.wgrid{display:flex;flex-wrap:wrap;gap:8px}
+.wb{border:3px solid var(--line);background:#fff;border-radius:14px;padding:6px 16px;font-weight:700;font-size:20px}
+.wb.ok{background:var(--sun);border-color:var(--sun2);color:#4A3500}
+.lines li{display:flex;gap:8px;align-items:center;margin:5px 0;font-size:18px}
+.lines .who{font-weight:700;border-radius:999px;padding:1px 10px;font-size:14px;color:#fff}
+.w-N{background:var(--jg)}.w-E{background:var(--li)}.w-M{background:var(--co)}
+.lines li.playing{background:var(--sunL);border-radius:12px}
+/* detective */
+.dtext{font-size:22px;line-height:2.1}
+.dtext p{margin:0 0 4px}
+.dtext .who{font-family:'Baloo 2';font-weight:800;margin-right:4px}
+.tk{border-radius:8px;padding:1px 4px;cursor:pointer;transition:background .2s}
+.tk:hover{background:var(--sunL)}
+.tk.f-c{background:var(--co);color:#fff;font-weight:700}
+.tk.f-t{background:var(--sk);color:#fff;font-weight:700}
+.miss{animation:shake .35s}
+.rulecard{background:#fff;border:3px solid var(--li);border-radius:24px;padding:16px 18px;box-shadow:8px 8px 0 var(--liL)}
+.rulecard h3{font-size:25px;margin-bottom:8px;color:var(--li2)}
+.rc{display:grid;gap:8px}
+.rc>div{border-radius:14px;padding:8px 14px}
+.rc .a{background:var(--jgL)}.rc .b{background:var(--coL)}.rc .c{background:var(--skL)}.rc .d{background:var(--liL)}
+.saved{color:var(--ok);font-weight:700;margin-top:8px}
+/* sort */
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;padding:12px;border:3px dashed var(--li);border-radius:20px;background:#fff}
+.chip{border:3px solid var(--line);background:#fff;border-radius:999px;padding:5px 15px;font-weight:700;font-size:18px;user-select:none;cursor:pointer}
+.chip.sel{outline:4px solid var(--sun);transform:scale(1.06)}
+.chip.placed{border-color:var(--ok);background:#F2FAF3;cursor:default}
+.baskets{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.basket{border-radius:22px;padding:12px;min-height:150px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;cursor:pointer;border:3px solid transparent}
+.basket h3{font-size:22px;width:100%}
+.basket h3 small{font-family:'Atkinson Hyperlegible';font-weight:400;font-size:15px;color:var(--muted);display:block}
+.basket.over{outline:4px solid var(--sun)}
+.b1{background:var(--jgL);border-color:var(--jg)}.b2{background:var(--coL);border-color:var(--co)}.b3{background:var(--skL);border-color:var(--sk)}.b4{background:var(--liL);border-color:var(--li)}
+.rulehide{filter:blur(6px);user-select:none}
+/* sound lab */
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pr{background:#fff;border:3px solid var(--line);border-radius:18px;padding:10px 12px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.pr .w{font-family:'Baloo 2';font-weight:700;font-size:24px}
+.pr .w u{color:var(--co);text-decoration:none;border-bottom:4px solid var(--co)}
+.maker2{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mk{background:#fff;border:3px solid var(--line);border-radius:18px;padding:10px 12px;text-align:center}
+.mk .base{font-family:'Baloo 2';font-size:30px;font-weight:800}
+.mk .res{font-family:'Baloo 2';font-size:28px;font-weight:800;color:var(--co2);min-height:42px}
+.mk .ends{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.mk .ends button{border:3px solid var(--line);background:#FFFDF8;border-radius:12px;padding:2px 10px;font-weight:700;font-size:15px}
+.mk.done{border-color:var(--ok);background:#F2FBF4}
+.dict{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.dc{background:#fff;border:3px solid var(--sk);border-radius:20px;padding:12px 14px}
+.dc .w{font-family:'Baloo 2';font-size:28px;font-weight:800;color:var(--sk2)}
+.dc a{color:var(--sk2);font-weight:700}
+.dc label{display:flex;gap:8px;align-items:center;font-size:16px;margin:3px 0;cursor:pointer}
+.dc input{width:20px;height:20px}
+.dc.done{border-color:var(--ok);background:#F2FBF4}
+.ipa{font-family:'Atkinson Hyperlegible';font-size:17px;color:var(--muted)}
+/* reading */
+.reading{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+.lvl{border:3px solid var(--jg);background:#fff;color:var(--jg2);border-radius:999px;padding:4px 12px;font-weight:700}
+.lvl.on{background:var(--jg);color:#fff}
+#story{font-size:22px;line-height:2.05}
+#story .sl{color:var(--co);font-weight:800;margin:0 2px}
+#story .emo{font-size:18px;margin-left:1px}
+#story.noslash .sl,#story.noemo .emo{display:none}
+.sent{border-radius:6px;padding:2px 1px;transition:background .2s}
+#story.hunting .sent{cursor:pointer;background:var(--sunL)}
+#story.hunting .sent:hover{background:var(--sun)}
+.sent.proof{background:var(--skL)!important;box-shadow:0 0 0 2px var(--sk2)}
+.w{border-radius:6px;padding:1px 3px;cursor:pointer}
+.w:hover{background:var(--sunL)}
+.w.found{background:var(--co);color:#fff;font-weight:700}
+.rtab{border:3px solid var(--jg2);background:#fff;border-radius:14px 14px 0 0;padding:6px 12px;font-weight:700;margin-right:2px}
+.rtab.on{background:var(--jg2);color:#fff}
+.rpane{border:3px solid var(--jg2);border-radius:0 18px 18px 18px;padding:12px;background:#fff}
+.qcard{background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px 14px;margin:8px 0}
+.qcard.solved{border-color:var(--jg);background:#F2FBF4}
+.qcard.active{outline:4px solid var(--sun)}
+.scene{position:relative;width:100%;aspect-ratio:16/10;container-type:inline-size;overflow:hidden;border-radius:18px;background:linear-gradient(#CDEBF6,#FFF3D6 58%,#BFE29A 58%)}
+.it{position:absolute;line-height:1;transform:translate(-50%,-90%);user-select:none;white-space:nowrap;cursor:pointer}
+.it.mark{filter:drop-shadow(0 0 .7cqw var(--co)) drop-shadow(0 0 .7cqw var(--co))}
+.it.mark::after{content:'✔';position:absolute;right:-.45em;top:-.3em;font-size:.38em;background:var(--co);color:#fff;border-radius:50%;width:1.3em;height:1.3em;display:grid;place-items:center}
+.it .lbl{position:absolute;left:50%;top:100%;transform:translateX(-50%);font-size:2cqw;font-weight:700;background:#fff;border-radius:999px;padding:0 .5em;font-family:'Atkinson Hyperlegible'}
+/* record */
+#rtext{font-size:22px;line-height:2}
+.rw{border-radius:6px;padding:1px 2px}
+#rtext.picking .rw{cursor:pointer;background:var(--sunL)}
+#rtext.picking .rw:hover{background:var(--sun)}
+.rw.read{background:var(--skL)}
+.try{border:3px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:700}
+.try.on{background:var(--jg2);color:#fff;border-color:var(--jg2)}
+.bars{display:flex;gap:18px;align-items:flex-end;height:190px;padding:10px;background:#fff;border-radius:18px;border:3px solid var(--line)}
+.barc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.rbar{width:60%;background:linear-gradient(var(--jg),var(--jg2));border-radius:12px 12px 4px 4px;min-height:4px;transition:height .6s}
+.rbar.prev{background:linear-gradient(#CCC,#AAA)}
+.barc b{font-family:'Baloo 2';font-size:20px;color:var(--co2)}
+.barc span{font-size:13px;color:var(--muted);text-align:center}
+.clock{font-family:'Baloo 2';font-weight:800;font-size:42px;color:var(--co2);min-width:90px;text-align:center}
+.errbox{display:flex;align-items:center;gap:8px;background:var(--skL);border-radius:999px;padding:4px 12px;font-weight:700}
+/* unscramble + bugs */
+.uns{background:#fff;border:3px solid var(--line);border-radius:18px;padding:10px 12px;margin:10px 0}
+.uns.solved{border-color:var(--jg);background:#F2FBF4}
+.uline{min-height:48px;border-bottom:4px solid var(--co);display:flex;gap:6px;flex-wrap:wrap;padding:6px 0;margin-bottom:8px}
+.ubank{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.word{border:3px solid var(--line);background:#FFFDF8;border-radius:12px;padding:5px 12px;font-weight:700;font-size:19px}
+.chat{background:#1F3B2C;border-radius:20px;padding:12px;color:#fff}
+.msg{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#2C5240;border-radius:14px;padding:8px 10px;margin:6px 0}
+.msg .who{font-weight:700;color:var(--sun)}
+.msg .tx{flex:1;min-width:180px;font-size:20px}
+.msg button{border:0;border-radius:999px;padding:4px 12px;font-weight:700;font-size:16px}
+.msg .okb{background:#8BD17C;color:#173A07}.msg .bug{background:var(--co);color:#fff}
+.msg.done{background:#2A5A34}
+.msg.done.wasbug{background:#5A3426}
+.msg .fix{width:100%;color:#C8F5B5;font-weight:700}
+.check{background:var(--jgL);border:3px solid var(--jg)}
+.check li{margin:4px 0}
+/* mystery & trumps */
+.mgame{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start}
+.agrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.an{border:3px solid var(--line);background:#fff;border-radius:18px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;font-weight:700;font-size:14px;position:relative}
+.an .e{font-size:44px;line-height:1.1}
+.an.out{opacity:.28;filter:grayscale(1)}
+.an.out::after{content:'✖';position:absolute;inset:0;display:grid;place-items:center;font-size:56px;color:var(--bad)}
+.an.win{border-color:var(--ok);background:#E6F7EA;outline:4px solid var(--sun)}
+.qb{background:var(--sunL);border:3px solid var(--sun2);border-radius:20px;padding:12px 14px}
+.qb .qline{font-size:22px;font-weight:700;margin:6px 0}
+.qb select{font-size:19px;font-weight:700;border:3px solid var(--sun2);border-radius:12px;padding:4px 8px;background:#fff}
+.ans{font-size:22px;font-weight:700;border-radius:16px;padding:8px 14px;margin:8px 0}
+.ans.y{background:var(--jgL);color:var(--jg2)}.ans.n{background:var(--coL);color:var(--co2)}
+.qlog{max-height:200px;overflow:auto;font-size:16px;padding-left:20px}
+.mtab{border:3px solid var(--co);background:#fff;color:var(--co2);border-radius:999px;padding:6px 16px;font-weight:700}
+.mtab.on{background:var(--co);color:#fff}
+.tt{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
+.tcard{background:#fff;border:4px solid var(--c,#2F8F5B);border-radius:24px;padding:12px;text-align:center;box-shadow:0 6px 0 var(--line);min-height:300px}
+.tcard .e{font-size:76px;line-height:1.1}
+.tcard h3{font-size:26px;color:var(--c)}
+.tcard .who{font-size:15px;color:var(--muted);font-weight:700}
+.stat{display:flex;justify-content:space-between;border-radius:12px;padding:5px 10px;margin:5px 0;background:#FFFDF8;border:2px solid var(--line);font-weight:700;font-size:17px}
+.stat.hl{background:var(--sunL);border-color:var(--sun2)}
+.stat .v{font-family:'Baloo 2'}
+.tback{display:grid;place-items:center;height:260px;font-size:70px;background:repeating-linear-gradient(135deg,var(--jgL) 0 16px,#fff 16px 32px);border-radius:16px}
+.vsbig{font-family:'Baloo 2';font-weight:800;font-size:40px;color:var(--co)}
+/* board */
+.gboard{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;padding:12px;background:linear-gradient(#BFE29A,#9ACF6E);border-radius:24px}
+.sq{min-height:88px;border-radius:16px;padding:5px 7px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 0 rgba(0,0,0,.13);border:2px solid rgba(0,0,0,.08)}
+.sq .num{font-family:'Baloo 2';font-weight:800;font-size:15px;color:var(--jg2)}
+.sq .ico{font-size:19px;line-height:1.1}
+.sq .jmp{font-size:13px;font-weight:700}
+.toks{display:flex;flex-wrap:wrap;gap:1px;min-height:26px;align-items:flex-end}
+.tok{font-size:24px;line-height:1}
+.tok.me{animation:hop 1s infinite}
+@keyframes hop{50%{transform:translateY(-6px)}}
+.t-start,.t-finish{background:var(--sun)}
+.t-cmp{background:#fff}.t-opp{background:var(--skL)}.t-spell{background:var(--sunL)}.t-ask{background:var(--liL)}.t-show{background:var(--beL)}
+.t-chance{background:repeating-linear-gradient(45deg,var(--sunL) 0 9px,#fff 9px 18px)}
+.t-up{background:linear-gradient(#FFE08A,#FFC93C)}.t-down{background:linear-gradient(#F7D9C4,#E8B89A)}
+.cnt{border:3px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700}
+.cnt.on{background:var(--jg2);color:#fff;border-color:var(--jg2)}
+.pname input{border:3px solid var(--line);border-radius:999px;padding:5px 10px;width:150px;font-weight:700}
+.turn{font-size:20px;background:var(--skL);border-radius:999px;padding:6px 16px}
+.dice{font-size:56px;line-height:1;color:var(--co2)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.legend span{border-radius:999px;padding:3px 11px;font-weight:700;border:2px solid rgba(0,0,0,.1)}
+.gm{position:fixed;inset:0;background:rgba(20,50,35,.55);display:none;z-index:55}
+.gm.open{display:grid;place-items:center}
+.gcard{background:#fff;border-radius:28px;padding:22px;width:min(560px,92%);text-align:center;border:6px solid var(--c,#2F8F5B);box-shadow:0 10px 0 rgba(0,0,0,.2)}
+.gtype{display:inline-block;border-radius:999px;padding:4px 18px;font-family:'Baloo 2';font-weight:800;font-size:22px}
+.gemo{font-size:60px;margin-top:8px}
+.gq{font-size:24px;font-weight:700;margin:10px 0}
+.gans{font-size:21px;color:var(--li2);font-weight:700;background:var(--liL);border-radius:14px;padding:6px 10px;margin:8px 0}
+/* final */
+.badge{text-align:center;padding:16px;border-radius:50%;width:230px;height:230px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#fff 55%,var(--sunL) 56%);border:8px solid var(--sun)}
+.badge .e{font-size:64px}
+.badge b{font-family:'Baloo 2';font-size:24px;color:var(--jg2)}
+.light{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:3px dotted var(--line)}
+.light .lb button{border:0;background:none;font-size:28px;opacity:.3}
+.light .lb button.on{opacity:1;transform:scale(1.15)}
+textarea#copyArea{width:100%;min-height:150px;margin-top:10px;border-radius:14px;border:3px solid var(--line);padding:10px;font-size:15px}
+/* drawers */
+.drawer,.modal{position:fixed;inset:0;background:rgba(20,50,35,.55);z-index:50;display:none}
+.drawer.open,.modal.open{display:block}
+.sheet{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:#fff;padding:20px;overflow:auto;border-left:6px solid var(--sun)}
+.modal .sheet{left:50%;right:auto;top:4vh;bottom:4vh;transform:translateX(-50%);width:min(840px,94%);border-radius:28px;border:6px solid var(--jg)}
+.sheet h3{margin:14px 0 6px;color:var(--co2)}
+.sheet .close{float:right}
+#listItems li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.tn p,.tn li{font-size:16px}
+.time{display:inline-block;background:var(--co);color:#fff;border-radius:999px;padding:1px 10px;font-weight:700;font-size:14px}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(30px);background:var(--jg2);color:#fff;padding:10px 22px;border-radius:999px;opacity:0;transition:.3s;z-index:60;font-weight:700;pointer-events:none;border:3px solid var(--sun)}
+#toast.show{opacity:1;transform:translateX(-50%)}
+@media (max-width:760px){
+  body{font-size:16px}
+  header{position:static}
+  .head h2{font-size:24px}
+  .twocol,.reading,.tg,.wu,.mgame{grid-template-columns:1fr}
+  .pickgrid{grid-template-columns:repeat(4,1fr)}
+  .map{grid-template-columns:repeat(4,1fr)}
+  #story,#rtext,.dtext{font-size:18px}
+  ol.items>li{font-size:17px}
+  .foot .btn{font-size:16px;padding:10px 16px}
+  .gboard{grid-template-columns:repeat(3,1fr)}
+  .tt{grid-template-columns:1fr}
+  .agrid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>🏅 Animal Champions <small>Lesson 5 · Bigger, faster, better! · comparatives</small></h1>
+    <div id="squadBar" title="Our team"></div>
+    <a class="hb" href="index.html">📚 Зміст</a>
+    <button class="hb" id="coinBox" title="Medals">🏅 <span id="coins">0</span></button>
+    <button class="hb" id="openHelp">🆘 Help</button>
+    <button class="hb" id="openNote">📝 Rule Card</button>
+    <button class="hb" id="openList">📒 My List (<span id="listCount">0</span>)</button>
+    <button class="hb" id="openTeacher">🍎 Для вчителя</button>
+  </div>
+  <nav id="pills"></nav>
+</header>
+
+<main>
+<!-- 1 WARM-UP -->
+<section class="page" data-title="Warm-up: Who are you today?">
+  <div class="card head"><div class="pnum">1</div><div>
+    <span class="stage">Warm-up · Welcome to the Animal Champions!</span>
+    <h2>Who are you today? Choose an animal and a mood 🐾</h2>
+    <p class="uk">Розминка. Обери тварину й настрій на сьогодні. Скажи речення: «Today I'm a happy panda!» А потім порівняємо наших тварин.</p>
+    <div class="skills"><span>🗣 Speaking</span><span>😊 Mood check</span><span>🎭 Fun</span></div></div></div>
+  <div class="wu">
+    <div class="card">
+      <h3 class="t">1️⃣ My animal</h3>
+      <div class="pickgrid" id="pkAnimal"></div>
+      <h3 class="t" style="margin-top:12px">2️⃣ My mood</h3>
+      <div class="pickgrid" id="pkMood"></div>
+    </div>
+    <div class="card maker">
+      <h3 class="t">3️⃣ Save me!</h3>
+      <div class="slots" id="slots"></div>
+      <input id="wuName" maxlength="14" placeholder="My name…">
+      <div class="hero"><span class="e" id="heroE">❔</span><span class="s" id="heroS">Today I'm a …</span><button class="say" id="heroSay">🔊</button></div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="wuSave">💾 Save</button><span class="ukx">потім — наступний гравець</span></div>
+      <div id="vsBox" class="hidden" style="margin-top:14px">
+        <h3 class="t">4️⃣ Who is bigger? 🤔</h3>
+        <div class="vs" id="vsPics"></div>
+        <div class="bubble" id="vsQ"></div>
+        <div class="row"><button class="btn co small" id="vsNext">🎲 Compare two of us</button><button class="btn alt small" id="vsAns">👀 Answer</button></div>
+        <p id="vsA" class="hidden big" style="font-weight:700;color:var(--jg2);margin:8px 0 0"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 MAP -->
+<section class="page" data-title="Our map & mission">
+  <div class="card head"><div class="pnum">2</div><div>
+    <span class="stage">The Champions' map</span>
+    <h2>Our mission: win the gold medal! 🥇</h2>
+    <p class="uk">Уся група — одна команда. За правильні відповіді отримуємо медалі 🏅. Натисни на зупинку, щоб перейти до завдання.</p>
+    <div class="skills"><span>🧠 Learning to learn</span><span>🤝 Teamwork</span></div></div></div>
+  <div class="map" id="qmap"></div>
+  <div class="twocol" style="margin-top:18px">
+    <div class="card">
+      <h3 class="t">Today I can… / Сьогодні я зможу…</h3>
+      <ul class="cando">
+        <li>compare two animals — <b>A giraffe is taller than a horse.</b></li>
+        <li>make the -er words — <b>big → bigger, happy → happier, good → better</b></li>
+        <li>say <b>than</b> quickly and softly — <b>bigger than /ðən/</b></li>
+        <li>understand a short cartoon in English <span class="ukx">— і знайти в ньому слова</span></li>
+        <li>check how to say a word in a dictionary 🔊</li>
+      </ul>
+    </div>
+    <div class="card helpc">
+      <h3 class="t" style="color:var(--li2)">🆘 Help phrases</h3>
+      <p class="uk">Підказку відкриваємо, лише коли попросиш англійською!</p>
+      <ul id="helpList1" style="list-style:none;padding:0;margin:0"></ul>
+    </div>
+  </div>
+  <div class="card">
+    <h3 class="t">🤔 What do you think? Choose!</h3>
+    <p class="uk">Правила ще немає — просто відчуй, що правильно.</p>
+    <ol class="items" id="feel"></ol>
+  </div>
+</section>
+
+<!-- 3 TILES -->
+<section class="page" data-title="Review: Guess the word">
+  <div class="card head"><div class="pnum">3</div><div>
+    <span class="stage">Review · Mystery tiles</span>
+    <h2>Guess the word! Then say: I can… / I can't…</h2>
+    <p class="uk">Під плитками ховаються слова з уроку 4. Відкривайте плитки по одній — що менше плиток, то більше медалей! Хто вгадав — каже речення про себе.</p>
+    <div class="skills"><span>🤝 Teamwork</span><span>🗣 Speaking</span><span>🔁 Review</span></div></div></div>
+  <div class="tg">
+    <div class="tilewrap"><div class="tpic" id="tPic"></div><div class="tiles" id="tiles"></div></div>
+    <div>
+      <div class="card">
+        <h3 class="t">🎯 Team goal: 40 🏅</h3>
+        <div class="goal"><i id="goalBar"></i></div>
+        <div id="goalTxt" class="ukx"></div>
+        <div class="status" id="tStatus"></div>
+        <div class="row">
+          <button class="btn" id="tGot">✅ Guessed!</button>
+          <button class="btn alt" id="tShow">👀 Show</button>
+          <button class="btn co" id="tNext">🎲 New picture</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="t">🗣 Who said a sentence? +1 🏅</h3>
+        <div class="sqchips" id="tSquad"></div>
+        <div class="frames" id="tFrames" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 WORDS -->
+<section class="page" data-title="New words">
+  <div class="card head"><div class="pnum">4</div><div>
+    <span class="stage">New words · Meet the champions</span>
+    <h2>New words: animals and describing words 🦒</h2>
+    <p class="uk">Подивись на картинку, скажи слово, переверни картку. Нові слова додай у «My List».</p>
+    <div class="skills"><span>📚 Vocabulary</span><span>🧠 My List</span><span>👂 Listening</span></div></div></div>
+  <div class="card">
+    <div class="row" style="margin-bottom:10px">
+      <button class="deckbtn on" data-k="animals">🦁 Animals</button>
+      <button class="deckbtn" data-k="adj">📏 Describing words</button>
+      <button class="deckbtn" data-k="kitchen">🍴 Kitchen things (Beehive 2)</button>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+  <div class="fact"><span style="font-size:44px">🐆</span><div><b class="t">Fun fact!</b><br>A cheetah can run 110 km per hour. It is faster than a car in the town! <span class="ukx">Гепард біжить 110 км/год — швидше, ніж машина в місті.</span></div></div>
+</section>
+
+<!-- 5 OPPOSITES -->
+<section class="page" data-title="Opposites: label, match, remember">
+  <div class="card head"><div class="pnum">5</div><div>
+    <span class="stage">Word gym</span>
+    <h2>Opposites: label, match &amp; remember 🔁</h2>
+    <p class="uk">Підпиши тварин, знайди пари-протилежності (big ↔ small) і зіграй у Memory.</p>
+    <div class="skills"><span>📚 Vocabulary</span><span>🧠 Memory</span></div></div></div>
+  <div class="card">
+    <h3 class="t">🏷 Label the animals</h3>
+    <div class="labgrid" id="labs"></div>
+  </div>
+  <div class="card">
+    <h3 class="t">🔗 Match the opposites</h3>
+    <p class="ukx">Натисни слово ліворуч, потім його протилежність праворуч.</p>
+    <div class="row" style="margin-bottom:10px"><span class="counter" id="mInfo"></span><button class="btn small alt" id="mNew">🔄 Again</button></div>
+    <div class="mgrid"><div class="mcol" id="mPics"></div><div class="mcol" id="mWords"></div></div>
+  </div>
+  <div class="card">
+    <h3 class="t">🃏 Memory: word + picture</h3>
+    <div class="row" style="margin-bottom:10px"><span class="counter" id="memInfo"></span><button class="btn small alt" id="memNew">🔄 New game</button></div>
+    <div class="memo" id="memo"></div>
+  </div>
+</section>
+
+<!-- 6 VIDEO -->
+<section class="page" data-title="Cartoon: Ellie and Max">
+  <div class="card head"><div class="pnum">6</div><div>
+    <span class="stage">Cartoon time</span>
+    <h2>Watch: Ellie and Max. Who is better? 🐘🐭</h2>
+    <p class="uk">Спершу вгадай відповідь, потім дивись мультик. Після перегляду — три місії: правда чи неправда, порядок подій і слова-«чемпіони».</p>
+    <div class="skills"><span>👂 Listening</span><span>👀 Watching</span><span>🔍 Find the word</span></div></div></div>
+  <div class="card">
+    <h3 class="t">🤔 Before you watch: guess!</h3>
+    <ol class="items" id="pred"></ol>
+  </div>
+  <div class="twocol" style="grid-template-columns:1.35fr 1fr">
+    <div>
+      <div class="vwrap"><video id="vid" src="lesson-05-ellie-and-max.mp4" preload="metadata" playsinline></video><div class="vcover hidden" id="vcover">🙈 Subtitles are hidden</div></div>
+      <div class="vbar">
+        <button class="btn" id="vPlay">▶ Play</button>
+        <button class="btn small alt" id="vBack">⏪ 5 s</button>
+        <div class="vprog" id="vProg"><i id="vProgBar"></i></div>
+        <span class="vtime" id="vTime">0:00</span>
+      </div>
+      <div class="vbar">
+        <button class="tog" id="vSubs">🙈 Hide subtitles</button>
+        <button class="tog" id="vSlow">🐢 Slow (0.8×)</button>
+        <button class="tog" id="vFull">⛶ Big screen</button>
+      </div>
+    </div>
+    <div class="card" style="margin:0">
+      <h3 class="t">🎬 How we watch</h3>
+      <ol style="margin:0;padding-left:22px">
+        <li><b>Watch 1:</b> subtitles 🙈 hidden — just enjoy! <span class="ukx">Чи вгадали ви на початку?</span></li>
+        <li><b>Watch 2:</b> subtitles on — do the missions ⬇️</li>
+        <li><b>Watch 3:</b> 🎭 say it like Ellie and Max!</li>
+      </ol>
+      <div class="fact" style="margin-bottom:0"><span style="font-size:36px">🐘</span><div><b class="t">Fun fact!</b><br>An elephant's trunk can hold about 8 litres of water! <span class="ukx">Хобот слона вміщує близько 8 літрів води.</span></div></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3 class="t">✅ After you watch</h3>
+    <div><button class="vtab on" data-v="tf">✅ True or false?</button><button class="vtab" data-v="ord">🔢 Order the story</button><button class="vtab" data-v="find">🔍 Find the word</button><button class="vtab" data-v="say">🎭 Say it!</button></div>
+    <div id="vpTf">
+      <p class="ukx">Правда чи неправда? Якщо неправда — подумай, як правильно, і натисни ще раз, щоб побачити.</p>
+      <div id="tfList"></div>
+    </div>
+    <div id="vpOrd" class="hidden">
+      <p class="ukx">Натискай картки в тому порядку, як це було в мультику. Помилився(-лась)? Кнопка 🔄.</p>
+      <div class="order" id="ordList"></div>
+      <div class="row" style="margin-top:10px"><button class="btn small alt" id="ordReset">🔄 Again</button><span id="ordMsg" class="ukx"></span></div>
+    </div>
+    <div id="vpFind" class="hidden">
+      <p><b>Which -er words do you hear in the cartoon?</b> Click them! <span class="counter"><span id="fN">0</span> / <span id="fT">0</span></span></p>
+      <p class="ukx">Увага: 4 слова — пастки, їх у мультику немає.</p>
+      <div class="wgrid" id="fGrid"></div>
+    </div>
+    <div id="vpSay" class="hidden">
+      <p class="ukx">Натисни ▶ — послухай репліку і повтори так само, з тією ж інтонацією. Спробуй ролями: одна дитина — Ellie, інша — Max.</p>
+      <ul class="lines" id="sayList" style="list-style:none;padding:0;margin:0"></ul>
+    </div>
+  </div>
+  <div class="card" style="background:var(--liL);border:3px solid var(--li)">
+    <h3 class="t" style="color:var(--li2)">💜 Think, feel, grow</h3>
+    <p class="big" style="margin:4px 0"><b>How do Ellie and Max help each other? How can YOU help a friend?</b></p>
+    <p class="uk">Як Ellie і Max допомагають одне одному? Ellie велика, Max маленький — і кожен корисний по-своєму. А в чому сильний(-а) ти? Як ти можеш допомогти другові?</p>
+    <div class="frames"><span>I'm good at…</span><span>I can help my friend with…</span><span class="o">Together we are better!</span></div>
+  </div>
+</section>
+
+<!-- 7 DETECTIVE -->
+<section class="page" data-title="Grammar detective: -er + than">
+  <div class="card head"><div class="pnum">7</div><div>
+    <span class="stage">Grammar detective</span>
+    <h2>Grammar detective: what is the secret of -er? 🔍</h2>
+    <p class="uk">Ось слова з мультика. Знайди закономірність, розклади слова по кошиках — і тільки тоді відкриється правило.</p>
+    <div class="skills"><span>🔍 Noticing</span><span>📖 Reading</span><span>🧠 Learning to learn</span></div></div></div>
+  <div class="twocol">
+    <div class="card">
+      <div class="dtext" id="dText"></div>
+      <div class="row" style="margin-top:8px"><b id="dTask"></b><span class="counter" id="dc"></span></div>
+      <div id="dThink" class="hidden status">🤔 <b>THINK:</b> What do we add to the word? What word comes AFTER it? <button class="btn small li" id="dReveal">💡 Show</button>
+        <p id="dAns" class="hidden" style="margin:6px 0 0">We add <b>-er</b> and then we say <b>than</b>: Ellie is big<b>ger than</b> Max. <span class="ukx">(-er = «більший, швидший…», than = «ніж»)</span></p></div>
+      <details class="hint"><summary>🆘 Hint — ask in English first!</summary><p>Step 1: шукай слова, які закінчуються на <b>-er</b> (bigger, faster…). Step 2: шукай слово <b>than</b> — воно стоїть одразу після них.</p></details>
+    </div>
+    <div class="card">
+      <h3 class="t">🧺 Sort the champion words</h3>
+      <p class="ukx">Як змінилося слово? Обери картку й натисни на кошик.</p>
+      <div class="bank" id="bank7"></div>
+    </div>
+  </div>
+  <div class="baskets" id="baskets7" style="margin-bottom:18px"></div>
+  <div class="rulecard" id="rcBox">
+    <h3>📝 My Rule Card: comparatives</h3>
+    <p class="ukx" id="rcLock">🔒 Розклади всі слова по кошиках — і картка відкриється.</p>
+    <ol class="items rulehide" id="rc1"></ol>
+    <div id="rc1Saved" class="saved hidden">✅ Saved! Look: 📝 Rule Card</div>
+  </div>
+</section>
+
+<!-- 8 SOUND LAB -->
+<section class="page" data-title="Sound lab & dictionary">
+  <div class="card head"><div class="pnum">8</div><div>
+    <span class="stage">Sound lab · Dictionary detective</span>
+    <h2>Say it right: -er, -ier and than 🔊</h2>
+    <p class="uk">Закінчення -er звучить коротко й тихо — /ə/, як «е» без сил. Слово than теж тихе: /ðən/. А ще — вчимося перевіряти вимову в словнику.</p>
+    <div class="skills"><span>🔤 Phonics</span><span>🗣 Pronunciation</span><span>🧠 Learning to learn</span></div></div></div>
+  <div class="card">
+    <h3 class="t">👂 Listen and repeat</h3>
+    <p class="ukx">Натисни 🔊, послухай і повтори 2 рази. Чуєш тихе /ə/ наприкінці?</p>
+    <div class="pairs" id="pairs"></div>
+    <div class="frames" style="margin-top:12px"><button data-say="bigger than. bigger than. Ellie is bigger than Max.">🔊 bigger than · bigger than · Ellie is bigger than Max.</button><button data-say="faster than. faster than. Max is faster than Ellie.">🔊 faster than · Max is faster than Ellie.</button></div>
+  </div>
+  <div class="card">
+    <h3 class="t">🧪 Word machine: make the -er word</h3>
+    <p class="ukx">Обери правильне закінчення. Подумай: просто -er? подвоїти літеру? y → i?</p>
+    <div class="maker2" id="maker"></div>
+  </div>
+  <div class="card">
+    <h3 class="t">📖 Dictionary detective</h3>
+    <p class="uk">Не знаєш, як сказати слово? Перевір у словнику! Відкрий словник, знайди <b>UK 🔊</b>, послухай 3 рази й повтори. Познач кожен крок ✔.</p>
+    <div class="dict" id="dict"></div>
+    <details class="hint"><summary>🍎 Як це показати дітям</summary><p>Поділись екраном: відкрий слово в Cambridge Dictionary, покажи значок <b>UK</b> і динамік, звук /ə/ у транскрипції (перевернута «е»). Потім кожна дитина сама перевіряє одне слово й каже його групі.</p></details>
+  </div>
+</section>
+
+<!-- 9 READING -->
+<section class="page" data-title="Reading: Sports Day at the zoo">
+  <div class="card head"><div class="pnum">9</div><div>
+    <span class="stage">Reading</span>
+    <h2>Reading: Sports Day at the zoo 🏃</h2>
+    <p class="uk">Прочитай історію. Виконай три місії справа: знайди -er слова, відмінності на картинці й докази.</p>
+    <div class="skills"><span>📖 Reading</span><span>🔍 Find the proof</span><span>👀 Spot the difference</span></div></div></div>
+  <div class="reading">
+    <div class="card">
+      <div class="row" style="margin-bottom:8px">
+        <button class="lvl on" id="hSlash">✂ Phrases</button>
+        <button class="lvl on" id="hEmo">🖼 Pictures</button>
+        <button class="btn small alt" id="readAll">🔊 Read with me</button>
+      </div>
+      <div id="story"></div>
+    </div>
+    <div>
+      <div><button class="rtab on" data-t="er">🔍 -er words</button><button class="rtab" data-t="diff">👀 Differences</button><button class="rtab" data-t="q">✅ Proof</button></div>
+      <div class="rpane" id="paneEr">
+        <p><b>Find the comparatives</b> (-er words) in the text. Click them! <span class="counter"><span id="erN">0</span> / <span id="erT">0</span></span></p>
+        <p class="ukx">Увага: tiger, water, after — теж на -er, але це НЕ порівняння! 😉</p>
+      </div>
+      <div class="rpane hidden" id="paneDiff">
+        <p><b>Text ≠ picture.</b> Find 4 differences and click them! <span class="counter"><span id="rdN">0</span> / 4</span></p>
+        <div id="rScene"></div>
+        <ul id="rdList"></ul>
+      </div>
+      <div class="rpane hidden" id="paneQ">
+        <p class="ukx">Обери відповідь, потім натисни 🔍 і клацни речення-доказ у тексті.</p>
+        <div id="qList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 RECORD -->
+<section class="page" data-title="My reading record">
+  <div class="card head"><div class="pnum">10</div><div>
+    <span class="stage">Reading race</span>
+    <h2>Reading race: my record ⏱</h2>
+    <p class="uk">Читаємо «Sports Day» 3 рази: з учителькою, з buddy, сам(-а). Скільки слів за хвилину? Сірий стовпчик — твій рекорд уроку 4.</p>
+    <div class="skills"><span>📖 Reading fluency</span><span>📈 My progress</span></div></div></div>
+  <div class="twocol">
+    <div class="card">
+      <div class="row" style="margin-bottom:8px">
+        <button class="try on" data-t="0">1 👩‍🏫 teacher</button><button class="try" data-t="1">2 👫 buddy</button><button class="try" data-t="2">3 🦸 alone</button>
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <button class="btn" id="rStart">▶ Start</button>
+        <span class="clock" id="rClock">60</span>
+        <button class="btn alt" id="rDone">🏁 I finished!</button>
+        <span class="errbox">Mistakes: <button class="btn small alt" id="errMinus">−</button><span id="rErr">0</span><button class="btn small alt" id="errPlus">+</button></span>
+      </div>
+      <p id="rMsg" class="status">Buddy рахує помилки кнопкою «+».</p>
+      <div id="rtext"></div>
+    </div>
+    <div class="card">
+      <h3 class="t">📈 Words per minute</h3>
+      <div class="bars" id="bars"></div>
+      <p id="growth" class="big" style="text-align:center;font-weight:700;color:var(--jg)"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 PRACTICE -->
+<section class="page" data-title="Practice & buddy check">
+  <div class="card head"><div class="pnum">11</div><div>
+    <span class="stage">Training camp</span>
+    <h2>Practice &amp; buddy check 🐞</h2>
+    <p class="uk">Обери правильне слово, склади речення, а тоді знайди помилки в чаті тварин. Перевіряйте одне одного!</p>
+    <div class="skills"><span>✍️ Grammar</span><span>🤝 Peer check</span></div></div></div>
+  <div class="twocol">
+    <div class="card">
+      <h3 class="t">✏️ Choose the right word</h3>
+      <ol class="items" id="g11"></ol>
+      <div id="uns11"></div>
+    </div>
+    <div>
+      <div class="card">
+        <h3 class="t">🐞 Bug hunt: the animal chat</h3>
+        <p class="ukx">Речення правильне ✅ чи з помилкою 🐞?</p>
+        <div class="chat" id="chat"></div>
+        <p style="margin:8px 0 0"><span class="counter">Bugs: <span id="bugN">0</span> / <span id="bugT">0</span></span></p>
+      </div>
+      <div class="card check">
+        <h3 class="t" style="color:var(--jg2)">🤝 Buddy check</h3>
+        <p class="uk">Напиши в чат 2 речення: порівняй себе з кимось (I'm taller than my brother) і дві тварини. Buddy перевіряє.</p>
+        <ul>
+          <li>✔ -er word + <b>than</b> <span class="ukx">(не «more bigger», не «that»)</span></li>
+          <li>✔ Spelling: big<b>g</b>er, happ<b>i</b>er, <b>better</b></li>
+          <li>✔ Capital letter and full stop. <span class="ukx">Велика літера і крапка.</span></li>
+          <li>✔ It's true! <span class="ukx">Це правда.</span></li>
+        </ul>
+        <div class="frames"><button data-say="Can I check your sentence?">🔊 Can I check your sentence?</button><button data-say="Good job!">🔊 Good job!</button><button data-say="I think it's bigger, not more big.">🔊 I think it's «bigger», not «more big».</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 MYSTERY + TRUMPS -->
+<section class="page" data-title="Game: Mystery animal & Top cards">
+  <div class="card head"><div class="pnum">12</div><div>
+    <span class="stage">Champions' games</span>
+    <h2>Mystery animal &amp; Top cards 🎴</h2>
+    <p class="uk">Комп'ютер загадав тварину — ми її не знаємо! Питайте «Is it bigger than a horse?» і закреслюйте тварин. Друга гра — картки-чемпіони: чия тварина швидша, вища чи важча?</p>
+    <div class="skills"><span>🗣 Speaking</span><span>👂 Listening</span><span>🤝 Teamwork</span></div></div></div>
+  <div class="row" style="margin-bottom:12px"><button class="mtab on" data-m="mys">🕵️ Mystery animal</button><button class="mtab" data-m="tt">🎴 Top cards</button></div>
+  <div id="mysBox" class="mgame">
+    <div class="card"><p class="ukx" style="margin-top:0">Натисни на тварину, щоб закреслити ✖ (або повернути).</p><div class="agrid" id="agrid"></div></div>
+    <div>
+      <div class="card qb">
+        <div class="row"><span class="turn" id="mTurn"></span><button class="btn small alt" id="mNew">🔄 New animal</button></div>
+        <div class="qline">Is it <select id="qAdj"></select> than <select id="qAn"></select>?</div>
+        <div class="row"><button class="btn co" id="qAsk">❓ Ask</button><span class="ukx">Спершу скажи питання вголос!</span></div>
+        <div id="qAns"></div>
+        <div class="qline">🎯 I think it's… <select id="qGuess"></select> <button class="btn small" id="qGo">Guess!</button></div>
+      </div>
+      <div class="card"><h3 class="t">📜 Our questions</h3><ol class="qlog" id="qLog"></ol></div>
+    </div>
+  </div>
+  <div id="ttBox" class="hidden">
+    <div class="card">
+      <div class="row"><span class="turn" id="ttTurn"></span><button class="btn co" id="ttDeal">🎴 Deal cards</button><span class="ukx">Гравець A бачить свою картку, обирає категорію й каже: «My cheetah is faster than your…?»</span></div>
+    </div>
+    <div class="tt">
+      <div class="tcard" id="ttA"></div>
+      <div class="vsbig">VS</div>
+      <div class="tcard" id="ttB"></div>
+    </div>
+    <div class="card" style="margin-top:14px"><div class="bubble" id="ttSay" style="margin:0">Deal the cards! 🎴</div><p class="ukx" id="ttScore" style="margin:10px 0 0"></p></div>
+  </div>
+</section>
+
+<!-- 13 BOARD -->
+<section class="page" data-title="Board game: Safari Race">
+  <div class="card head"><div class="pnum">13</div><div>
+    <span class="stage">Board game</span>
+    <h2>Board game: Safari Race 🎲</h2>
+    <p class="uk">Кидай кубик і виконуй завдання клітинки. 🐆 Гепард — мчиш уперед, 🐌 равлик — повзеш назад!</p>
+    <div class="skills"><span>🎲 Game</span><span>🗣 Speaking</span><span>🤝 Teamwork</span></div></div></div>
+  <div class="card" id="gSetup">
+    <h3 class="t">Who plays?</h3>
+    <p class="ukx">Якщо ви зберегли тварин на с. 1, вони вже тут 🙂</p>
+    <div class="row" id="gCount" style="margin-bottom:10px"></div>
+    <div class="row" id="gNames"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="gStart">▶ Start the game</button></div>
+  </div>
+  <div id="gPlay" class="hidden">
+    <div class="card"><div class="row"><span class="turn" id="gTurn"></span><span class="dice" id="dice">🎲</span><button class="btn co" id="gRoll">🎲 Roll</button><button class="btn small alt" id="gReset">↺ New game</button></div></div>
+    <div class="gboard" id="gboard"></div>
+    <div class="legend"><span class="t-cmp">⚖️ Compare!</span><span class="t-opp">🔁 Opposite</span><span class="t-spell">✏️ Spell it</span><span class="t-ask">❓ Ask a friend</span><span class="t-show">🎭 Show me</span><span class="t-chance">🃏 Chance</span><span class="t-up">🐆 Cheetah run</span><span class="t-down">🐌 Snail trail</span></div>
+  </div>
+</section>
+
+<!-- 14 FINAL -->
+<section class="page" data-title="Gold medal!">
+  <div class="card head"><div class="pnum">14</div><div>
+    <span class="stage">Award ceremony</span>
+    <h2>Gold medal! 🥇 How did we do?</h2>
+    <p class="uk">Оціни себе: 🔴 ще важко, 🟡 майже, 🟢 можу пояснити іншим.</p>
+    <div class="skills"><span>🪞 Reflection</span><span>🗣 Speaking</span></div></div></div>
+  <div class="twocol">
+    <div class="card" id="lights"></div>
+    <div class="card"><div class="badge" id="badge"></div><p id="readSum" class="big" style="text-align:center;margin:12px 0 0"></p></div>
+  </div>
+  <div class="card">
+    <h3 class="t">🎟 Exit ticket</h3>
+    <p class="big" style="margin:4px 0">Say 3 sentences: <b>I'm taller than…</b> · <b>A … is faster than a …</b> · <b>… is better than …</b> 🗣</p>
+    <p class="uk">Скажи 3 речення: порівняй себе з кимось, дві тварини і дві речі, які тобі подобаються (pizza is better than soup 😉).</p>
+  </div>
+  <div class="card">
+    <h3 class="t">🏠 Homework / Домашнє завдання (10–15 хв)</h3>
+    <ol>
+      <li><b>Animal battle.</b> Choose two animals or two things (my cat and my dog, a bike and a car). Draw them and write 4 sentences: <i>My dog is bigger than my cat. My cat is faster…</i> <span class="ukx">Обери дві тварини чи речі, намалюй і напиши 4 речення-порівняння.</span><br>✅ <b>Check yourself:</b> <span class="ukx">-er + than; bigger, happier, better — правильно написано?</span></li>
+      <li><b>📒 3 words in My List.</b> <span class="ukx">Обери 3 нові слова, перевір вимову в словнику (UK 🔊) і запиши їх із прикладом.</span></li>
+      <li><b>🎬 Cartoon:</b> <span class="ukx">подивись «Ellie and Max» ще раз і скажи репліки Max або Ellie разом із мультиком.</span></li>
+      <li><b>📖 Reading:</b> <span class="ukx">щодня 5 хв читай уголос «Sports Day» — 3 рази поспіль. Раз на тиждень — голосове вчительці.</span></li>
+      <li><b>⭐ Star task (A2):</b> <span class="ukx">8–10 речень «My family champions» з and, but, because:</span> <i>Dad is taller than Mum, but Mum is faster because she runs every day.</i></li>
+    </ol>
+    <div class="row"><button class="btn" id="copyBtn">📋 Copy my Rule Card &amp; List</button><button class="btn alt" id="dlBtn">📥 Download</button></div>
+    <textarea id="copyArea" class="hidden" readonly></textarea>
+  </div>
+</section>
+</main>
+
+<div class="foot"><div class="in">
+  <button class="btn alt" id="prev">◀ Back</button>
+  <div id="pageLabel"></div>
+  <button class="btn next" id="next">Next ▶</button>
+</div></div>
+
+<div class="gm" id="gm"><div class="gcard" id="gcard"></div></div>
+<div class="drawer" id="drawer"><div class="sheet">
+  <button class="btn alt small close" data-close>✕</button>
+  <h2>📒 My List</h2>
+  <p class="uk">Твої слова цього уроку. Збережи їх: кнопка Copy на останній сторінці.</p>
+  <ul id="listItems" style="padding:0;list-style:none"></ul>
+</div></div>
+<div class="drawer" id="noteDrawer"><div class="sheet">
+  <button class="btn alt small close" data-close>✕</button>
+  <h2>📝 My Rule Card</h2>
+  <div id="noteBody"></div>
+</div></div>
+<div class="drawer" id="helpDrawer"><div class="sheet">
+  <button class="btn alt small close" data-close>✕</button>
+  <h2>🆘 Help phrases</h2>
+  <p class="uk">Застряг(-ла)? Попроси допомоги англійською — і отримаєш підказку!</p>
+  <ul id="helpList2" style="list-style:none;padding:0"></ul>
+  <button class="btn" id="helpCoin">🗣 Asked in English! +1 🏅</button>
+</div></div>
+
+<div class="modal" id="teacher"><div class="sheet tn">
+  <button class="btn alt small close" data-close>✕</button>
+  <h2>🍎 Для вчителя</h2>
+  <div id="tnPage"></div>
+  <h3>🎯 Ідея уроку</h3>
+  <p>Заняття 5 з 9: <b>comparatives (-er + than)</b>, лексика «тварини й прикметники-протилежності», фоніка <b>-er /ə/, -ier</b>, слабке <b>than /ðən/</b>, стратегія — <b>перевірка вимови в словнику</b>. Тема — «Animal Champions» (лексика й ігри узгоджені з Beehive 2 Unit 9 і Family and Friends 3 Unit 9 — див. нижче): уся група — одна команда, медалі 🏅 спільні. Центр уроку — власний мультик «Ellie and Max» (1,5 хв, британська вимова, повільно, з англійськими субтитрами): спершу граматика в контексті, потім детектив на тексті мультика.</p>
+  <p>Хід: <b>тварина й настрій → карта і «відчуй» → плитки (повторення уроку 4) → нові слова → протилежності → мультик і 4 місії → детектив і сортування → звук -er і словник → читання «Sports Day» → замір темпу → практика й баги → Mystery animal / Top cards → Safari Race → рефлексія</b>.</p>
+  <h3>🎬 Як працювати з мультиком</h3>
+  <ul>
+    <li><b>Перед переглядом</b> — прогноз (с. 6): Who is bigger? Who is faster? Діти голосують у чаті.</li>
+    <li><b>Перегляд 1</b> — субтитри сховані (кнопка 🙈): лише загальне розуміння. «Were you right?»</li>
+    <li><b>Перегляд 2</b> — із субтитрами; місії True/False і Order. Зупиняй (клік по відео) і питай: «Who is taller? Why can Max help?»</li>
+    <li><b>Перегляд 3</b> — 🎭 Say it!: кожна репліка окремо, діти повторюють ролями (shadowing). Кнопка 🐢 сповільнює відео.</li>
+    <li>Слова-порівняння у мультику виринають на табличках — гарний момент для «Freeze!»: пауза й питання «What's the word?»</li>
+  </ul>
+  <h3>📘 Зв'язок із підручниками</h3>
+  <p><b>Beehive 2, Unit 9 «My home», Lesson 3: Words and grammar</b> (Student Book с. 114–115; Teacher's Guide с. 127–129):</p>
+  <ul>
+    <li>Лексика <b>kitchen things</b>: plate, glass, jug, knife, fork, spoon — у колоді «🍴 Kitchen things» (с. 4) і на клітинках настільної гри (с. 13).</li>
+    <li>Граматика: «The blue fork is longer than the yellow fork. The yellow fork is shorter than the blue fork.» Прикметники юніту: long, short, big, small, clean, old, new. Посібник окремо наголошує на подвоєнні в <b>bigger</b> — у нас це кошик 2 (с. 7) і Word machine (с. 8).</li>
+    <li>Lead-in з посібника (два намальовані столи різного розміру: «The blue table is bigger than the red table») — зручно зробити на дошці Zoom перед с. 2.</li>
+    <li><b>Team Up! 3</b> (картки кухонних речей, партнер складає речення «The pink plate is smaller than the blue plate») — споріднені Top cards (с. 12) і клітинка «Show two plates or glasses from home» у Safari Race.</li>
+    <li><b>Slow reveal</b> (Ideas bank, с. 148) — це наша гра з плитками (с. 3).</li>
+    <li>Lesson 4, історія про Mrs Moffet: відео, True/False і <b>Think, Feel, Grow</b> — так само побудована робота з мультиком і картка «Think, feel, grow» (с. 6).</li>
+    <li>Workbook с. 104–105 і Grammar check с. 132 (older than, bigger than, cleaner than, shorter than) — як додаткове домашнє.</li>
+    <li>З <b>Unit 5</b> (wild animals: giraffe, zebra, elephant, monkey, hippo, tiger…) — тварини в колоді й іграх; hippo і zebra додані для повторення.</li>
+  </ul>
+  <p><b>Family and Friends 3, Unit 9</b> (Class Book с. 65–67): «Russia is bigger than the UK. The Nile is longer than the Volga.», T/F про трьох хлопчиків (taller, faster, slower), «Mice are … than cheetahs», картки «Ask and answer» з giraffe, cheetah, horse, lion, monkey. У нас:</p>
+  <ul>
+    <li>порівняння країн і річок — на с. 11 з українськими прикладами (Ukraine / Poland, the Dnipro / the Desna) і «Mice are slower than cheetahs»;</li>
+    <li>ті самі тварини — у Mystery animal і Top cards (с. 12);</li>
+    <li>збіг: у Family and Friends теж є хлопчик <b>Max</b> («My sandcastle is bigger than your sandcastle, Max!») — можна показати дітям;</li>
+    <li>у тому ж юніті вже є суперлативи (the fastest animal, the biggest country) і пісня «My quiz» — це матеріал для уроку 6.</li>
+  </ul>
+  <h3>👥 Ролі в групі</h3>
+  <ul>
+    <li><b>🧭 Navigator</b> — читає назву завдання й інструкцію.</li>
+    <li><b>🔍 Checker</b> — перевіряє речення інших за чеклистом (с. 11).</li>
+    <li><b>🏅 Medal keeper</b> — стежить за медалями й ціллю на с. 3.</li>
+    <li><b>👑 Експерти (2 дитини A2)</b> — не підказують відповідь, а ставлять питання: «Is it one syllable? Does it end in y?»</li>
+    <li>Ролі міняються кожні 3 завдання.</li>
+  </ul>
+  <h3>🎲 Ігри для онлайн-групи</h3>
+  <details><summary>Faster! Slower! (TPR, пауза для руху)</summary><p>Учителька: «Clap! Clap faster! Clap slower! Walk like a tortoise — slower! Run like a cheetah — faster!» Потім ведучим стає дитина.</p></details>
+  <details><summary>Line up! (онлайн-варіант «Stand in a line»)</summary><p>Кожен показує в камеру предмет (олівець, книжку, іграшку). Група вирішує порядок: «My pencil is longer than your pencil!» Записуйте порядок у чат.</p></details>
+  <details><summary>Ranking: «No way!»</summary><p>Три тварини або три страви — діти ранжують за ознакою і сперечаються: «A dog is faster than a cat! — No way! A cat is faster!» Фраза-рамка на екрані.</p></details>
+  <details><summary>Would you rather…?</summary><p>«Would you rather be bigger than an elephant or faster than a cheetah? Why?» — «I'd rather be faster because…» (для A2).</p></details>
+  <details><summary>Two truths and a lie</summary><p>«I'm taller than my mum. My cat is older than me. My bike is faster than a car.» Група вгадує неправду.</p></details>
+  <details><summary>Odd one out</summary><p>bigger · taller · tiger · faster — що зайве? (tiger — не порівняння). Добре повторює пастки с. 9.</p></details>
+  <details><summary>Safari Race (с. 13)</summary><p>Клітинки: ⚖️ Compare! (дві тварини + слово → речення), 🔁 Opposite, ✏️ Spell it (утворити -er і продиктувати по буквах), ❓ Ask a friend, 🎭 Show me, 🃏 Chance. 🐆 — «I'm faster than a cheetah!» і вперед; 🐌 — «Oh no! I'm slower than a snail!» і назад.</p></details>
+  <h3>📌 Методичні рекомендації</h3>
+  <ul>
+    <li><b>Спершу значення, потім форма:</b> на с. 1–2 діти порівнюють «на відчуття», правило — лише на с. 7, після сортування (guided discovery). Картка правил розблоковується після кошиків.</li>
+    <li><b>Вчимо чанками:</b> «bigger than», «faster than» — як одне слово. Хором, ритмічно, з оплесками: BIG-ger-than-MAX.</li>
+    <li><b>Вимова:</b> -er і than — слабкі /ə/ і /ðən/. Не дозволяй «бігЕР ЗЕН». Покажи на с. 8 і в словнику.</li>
+    <li><b>Типові помилки:</b> «more bigger», «biger», «happyer», «gooder», «bigger that / then», «He is more tall». Не виправляй одразу — збирай для Bug hunt (с. 11) або виправляй переказом (recast): «Oh, it's bigger? Yes, it's bigger than…».</li>
+    <li><b>Українська як місток:</b> -er = «-ший / -іший» (більший, швидший), than = «ніж». CCQ: «Ellie is bigger than Max. Who is small? — Max!»</li>
+    <li><b>Правопис</b> (за Basic English Grammar, с. 65–69 у проєкті): більшість + -er; одна голосна + одна приголосна → подвоєння (big → bigger, hot → hotter); -y → -ier (happy → happier); good → better, bad → worse. Довгі слова з more (more beautiful) — лише як «зірочка» для A2.</li>
+    <li><b>Кольорове кодування</b> (порада з DK Teacher's Guide): прикметник — одним кольором, -er — помаранчевим, than — синім, як у детективі на с. 7.</li>
+    <li><b>Стратегія «словник»:</b> кожна дитина отримує одне слово й на наступному уроці «навчає» групу його вимови.</li>
+    <li><b>Якщо мало часу:</b> Memory (с. 5), Word machine (с. 8), Top cards (с. 12) або настільну гру (с. 13) перенести на початок уроку 6 — там суперлативи, і ці ж тварини знадобляться. Урок трохи довший за 60 хв, якщо робити все.</li>
+    <li><b>3-2-1-Send!</b> у чаті та <b>Remote control</b> у Zoom — на с. 1, 3, 5, 6, 7, 11, 12, 13.</li>
+  </ul>
+  <h3>📚 Для «зірочки» A2</h3>
+  <p>З посібника «500 Grammar Based Conversation Questions» (розділ Comparatives, у проєкті) можна взяти 2–3 прості питання для розмови в кінці: «Are you taller than your best friend?», «Which is better, summer or winter? Why?»</p>
+</div></div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const noEmo=t=>String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu,'').replace(/\s+/g,' ').trim();
+function speak(t){try{if(!('speechSynthesis' in window))return;t=noEmo(t);if(!t)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;const vs=speechSynthesis.getVoices();const v=vs.find(v=>v.lang==='en-GB')||vs.find(v=>/^en/.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();speak(b.dataset.say)}},true);
+let coins=0;
+function reward(n=1){coins+=n;$('#coins').textContent=coins;const s=$('#coinBox');s.classList.remove('bump');void s.offsetWidth;s.classList.add('bump');renderBadge()}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1900)}
+const praise=['Great job! 🏅','Super! ⭐','Faster than a cheetah! 🐆','Well done! 🎉','Champion! 🥇','Yes! 🙌'];
+const yay=()=>toast(praise[Math.floor(Math.random()*praise.length)]);
+const oops=m=>toast(m||'Try again! 🌱 Спробуй ще раз!');
+function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+
+/* ===== animals data (stats for games) ===== */
+const ANIMALS=[
+ {k:'elephant',e:'🐘',u:'слон',speed:40,h:3.2,w:6000},{k:'giraffe',e:'🦒',u:'жирафа',speed:60,h:5.5,w:1200},{k:'horse',e:'🐎',u:'кінь',speed:75,h:1.6,w:500},
+ {k:'lion',e:'🦁',u:'лев',speed:80,h:1.2,w:190},{k:'cheetah',e:'🐆',u:'гепард',speed:110,h:0.9,w:50},{k:'crocodile',e:'🐊',u:'крокодил',speed:30,h:0.5,w:450},
+ {k:'kangaroo',e:'🦘',u:'кенгуру',speed:70,h:1.8,w:85},{k:'monkey',e:'🐒',u:'мавпа',speed:35,h:0.8,w:40},{k:'rabbit',e:'🐇',u:'кролик',speed:55,h:0.3,w:2},
+ {k:'tortoise',e:'🐢',u:'черепаха',speed:0.3,h:0.4,w:150},{k:'mouse',e:'🐭',u:'миша',speed:13,h:0.05,w:0.03},{k:'snail',e:'🐌',u:'равлик',speed:0.05,h:0.03,w:0.02}];
+const AN=Object.fromEntries(ANIMALS.map(a=>[a.k,a]));
+const art=k=>(/^[aeiou]/.test(k)?'an ':'a ')+k;
+
+/* ===== nav ===== */
+const pages=$$('.page');let cur=0;const pills=$('#pills');
+pages.forEach((p,i)=>{const n=p.querySelector('.pnum');if(n)n.textContent=i+1;const b=document.createElement('button');b.textContent=i+1;b.title=p.dataset.title;b.onclick=()=>go(i);pills.appendChild(b)});
+function go(i){cur=Math.max(0,Math.min(pages.length-1,i));pages.forEach((p,k)=>p.classList.toggle('active',k===cur));
+  [...pills.children].forEach((b,k)=>{b.classList.toggle('on',k===cur);if(k<cur)b.classList.add('done')});
+  $('#pageLabel').textContent=`${cur+1} / ${pages.length} · ${pages[cur].dataset.title}`;
+  $('#prev').style.visibility=cur?'visible':'hidden';$('#next').textContent=cur===pages.length-1?'🥇 Finish':'Next ▶';
+  const id=pages[cur].dataset.title;
+  if(/Guess the word/.test(id))tRenderSquad();
+  if(/Mystery/.test(id))mTurnRender();
+  if(/Board game/.test(id)&&$('#gPlay').classList.contains('hidden'))renderCount();
+  if(!/Cartoon/.test(id)){try{vid.pause()}catch(e){}}
+  if(cur===pages.length-1){renderBadge();renderReadSum()}
+  window.scrollTo({top:0,behavior:'smooth'});renderTeacher()}
+$('#prev').onclick=()=>go(cur-1);
+$('#next').onclick=()=>{if(cur===pages.length-1)toast('🥇 Champions! See you next time!');else{if(cur>0)toast('🐾 Next stop!');go(cur+1)}};
+document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if($('#gm').classList.contains('open'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+$$('.drawer,.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))m.classList.remove('open')}));
+$('#openTeacher').onclick=()=>{renderTeacher();$('#teacher').classList.add('open')};
+$('#openList').onclick=()=>{refreshList();$('#drawer').classList.add('open')};
+$('#openNote').onclick=()=>{$('#noteBody').innerHTML=ruleHTML();$('#noteDrawer').classList.add('open')};
+$('#openHelp').onclick=()=>$('#helpDrawer').classList.add('open');
+$('#helpCoin').onclick=()=>{reward(1);toast('🆘 Good asking! +1 🏅')};
+const HELP=[['Can you help me, please?','Допоможи, будь ласка.'],['Can you say it again, please?','Повтори, будь ласка.'],['Can I have a hint, please?','Можна підказку?'],['How do you say … in English?','Як сказати … англійською?'],['What does … mean?','Що означає …?'],['Is it bigger or more big?','Як правильно: bigger чи more big?']];
+const helpLi=HELP.map(([e,u])=>`<li><button class="say" data-say="${esc(e.replace('…','this'))}">🔊</button><span><b>${esc(e)}</b><br><span class="ukx">${u}</span></span></li>`).join('');
+$('#helpList1').innerHTML=helpLi;$('#helpList2').innerHTML=helpLi;
+
+/* My List */
+const myList=new Map(store.get('pc5_list',[]));
+function addWord(en,uk){if(!myList.has(en)){myList.set(en,uk);store.set('pc5_list',[...myList]);toast('📒 Added to My List!')}refreshList()}
+function refreshList(){$('#listCount').textContent=myList.size;
+  $('#listItems').innerHTML=myList.size?[...myList].map(([en,uk])=>`<li><span><b>${esc(en)}</b> — ${esc(uk)}</span><button class="say" data-say="${esc(en)}">🔊</button></li>`).join(''):'<li>Поки порожньо. Натисни «➕ Add to My List» на картках (с. 4).</li>'}
+refreshList();
+
+/* Rule card */
+let rule1=false;
+const RULE_TXT="COMPARATIVES (порівняння)\n1) + er: tall → taller, fast → faster\n2) big → bigger, hot → hotter (подвоюємо літеру)\n3) y → ier: happy → happier, funny → funnier\n4) good → better, bad → worse\n+ than (ніж): Ellie is bigger than Max.\n❌ more bigger ❌ bigger that";
+function ruleHTML(){return rule1?`<div class="rc">
+  <div class="a"><b>1) + er</b> — tall → tall<b>er</b>, fast → fast<b>er</b></div>
+  <div class="b"><b>2) double + er</b> — big → bi<b>gger</b>, hot → ho<b>tter</b> <span class="ukx">(подвоюємо літеру)</span></div>
+  <div class="c"><b>3) y → ier</b> — happy → happ<b>ier</b>, funny → funn<b>ier</b></div>
+  <div class="d"><b>4) new word!</b> — good → <b>better</b>, bad → <b>worse</b></div>
+  <div class="a">✨ <b>than</b> = ніж: Ellie is bigg<b>er than</b> Max. <span class="ukx">❌ more bigger ❌ bigger that</span></div></div>`:'<p class="ukx">Картку правил заповнюємо на с. 7 🔍</p>'}
+
+/* options & gaps */
+document.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const g=b.closest('.opts');if(!g||g.classList.contains('done'))return;
+  if(b.textContent===g.dataset.ans){b.classList.add('ok');g.classList.add('done');reward();yay();const li=b.closest('li');if(li)checkLi(li);g.dispatchEvent(new CustomEvent('solved',{bubbles:true}))}
+  else{b.classList.add('no');shake(b);setTimeout(()=>b.classList.remove('no'),600);oops()}});
+document.addEventListener('change',e=>{const s=e.target;if(!s.matches('select.gap'))return;
+  if(s.value===s.dataset.ans){s.classList.remove('bad');s.classList.add('ok');s.disabled=true;reward();yay();const li=s.closest('li');if(li)checkLi(li);
+    if(s.classList.contains('rc1')&&$$('select.rc1').every(x=>x.classList.contains('ok'))){rule1=true;$('#rc1Saved').classList.remove('hidden');toast('📝 Rule Card saved!')}}
+  else if(s.value){s.classList.add('bad');shake(s);oops()}});
+function checkLi(li){if(!li.querySelector('.opts:not(.done),select.gap:not(.ok)')){li.classList.add('solved');if(li.dataset.full)speak(li.dataset.full)}}
+document.addEventListener('click',e=>{const b=e.target.closest('.lb button');if(!b)return;[...b.parentElement.children].forEach(x=>x.classList.toggle('on',x===b))});
+function parse(line,cls){const full=line.replace(/[\[{]([^\]}]+)[\]}]/g,(m,b)=>b.split('|').find(o=>o[0]==='*').slice(1));
+  let html=line.replace(/\[([^\]]+)\]/g,(m,g)=>{const o=g.split('|');const ans=o.find(x=>x[0]==='*').slice(1);return `<select class="gap${cls?' '+cls:''}" data-ans="${esc(ans)}"><option value="">……</option>${shuffle(o.map(x=>x.replace('*',''))).map(x=>`<option>${esc(x)}</option>`).join('')}</select>`});
+  html=html.replace(/\{([^}]+)\}/g,(m,g)=>{const o=g.split('|');const ans=o.find(x=>x[0]==='*').slice(1);return `<span class="opts" data-ans="${esc(ans)}">${shuffle(o.map(x=>x.replace('*',''))).map(x=>`<button class="opt">${esc(x)}</button>`).join('')}</span>`});
+  return{full:noEmo(full),html}}
+const listHTML=(arr,cls)=>arr.map(l=>{const p=parse(l,cls);return `<li data-full="${esc(p.full.replace(/^[^A-Za-z]+/,''))}">${p.html}</li>`}).join('');
+
+/* ===== 1. WARM-UP ===== */
+const WU_AN=['elephant','giraffe','lion','cheetah','monkey','rabbit','tortoise','mouse','kangaroo','crocodile','horse','snail'];
+const MOODS=[['😀','happy'],['😴','sleepy'],['😎','cool'],['🤩','excited'],['🍕','hungry'],['😌','calm']];
+const oldTeam=store.get('pc4_team',[]);
+const team=store.get('pc5_team',Array.from({length:6},(_,i)=>oldTeam[i]?{name:oldTeam[i].name,an:null,mood:null}:null));
+let slot=Math.max(0,team.findIndex(m=>!m||!m.an));let mk={name:'',an:null,mood:null};
+function loadSlot(){const m=team[slot];mk=m?{name:m.name||'',an:m.an,mood:m.mood}:{name:'',an:null,mood:null};$('#wuName').value=mk.name}
+const heroLine=m=>`Today I'm ${m.mood?(/^[aeiou]/.test(m.mood)?'an ':'a ')+m.mood:'a'} ${m.an||'…'}!`;
+function made(){return team.map((m,i)=>m&&m.an&&m.name?{...m,slot:i}:null).filter(Boolean)}
+function squad(){const m=made();return m.length>=2?m:Array.from({length:6},(_,i)=>({name:'Player '+(i+1),an:['lion','monkey','rabbit','giraffe','elephant','cheetah'][i]}))}
+function renderSquadBar(){$('#squadBar').innerHTML=made().map(m=>`<span title="${esc(m.name)}">${AN[m.an].e}</span>`).join('')}
+function renderWU(){$('#pkAnimal').innerHTML=WU_AN.map(k=>`<button class="pk${mk.an===k?' on':''}" data-a="${k}"><span class="e">${AN[k].e}</span>${k}</button>`).join('');
+  $('#pkMood').innerHTML=MOODS.map(([e,w])=>`<button class="pk${mk.mood===w?' on':''}" data-m="${w}"><span class="e">${e}</span>${w}</button>`).join('');
+  $('#slots').innerHTML=team.map((m,i)=>`<button class="slot${i===slot?' on':''}${m&&m.an?' made':''}" data-s="${i}">${m&&m.an?AN[m.an].e+' ':''}${m&&m.name?esc(m.name):'Player '+(i+1)}</button>`).join('');
+  $('#heroE').textContent=mk.an?AN[mk.an].e:'❔';$('#heroS').textContent=heroLine(mk);
+  $('#vsBox').classList.toggle('hidden',made().length<2)}
+$('#pkAnimal').onclick=e=>{const b=e.target.closest('.pk');if(!b)return;mk.an=b.dataset.a;speak(mk.an);renderWU()};
+$('#pkMood').onclick=e=>{const b=e.target.closest('.pk');if(!b)return;mk.mood=b.dataset.m;speak(mk.mood);renderWU()};
+$('#slots').onclick=e=>{const b=e.target.closest('.slot');if(!b)return;slot=+b.dataset.s;loadSlot();renderWU()};
+$('#wuName').oninput=e=>{mk.name=e.target.value.trim()};
+$('#heroSay').onclick=()=>speak(heroLine(mk));
+$('#wuSave').onclick=()=>{if(!mk.name){oops('Write your name ✍️');return}if(!mk.an){oops('Choose an animal 🐾');return}if(!mk.mood){oops('Choose a mood 😀');return}
+  const first=!(team[slot]&&team[slot].an);team[slot]={...mk};store.set('pc5_team',team);renderSquadBar();speak(heroLine(mk));if(first)reward(2);toast('🐾 Saved!');
+  const nx=team.findIndex(m=>!m||!m.an);if(nx>=0){slot=nx;loadSlot()}renderWU();if(made().length===2)vsNew()};
+let vsPair=null;
+function vsNew(){const m=made();if(m.length<2)return;let a,b;do{a=m[Math.floor(Math.random()*m.length)];b=m[Math.floor(Math.random()*m.length)]}while((a.an===b.an)&&m.some(x=>x.an!==a.an)||a===b);
+  vsPair=[a,b];const A=AN[a.an],B=AN[b.an];const q=`${a.name}'s ${a.an} or ${b.name}'s ${b.an}: who is bigger?`;
+  $('#vsPics').innerHTML=`${A.e}<b>VS</b>${B.e}`;$('#vsQ').textContent=q;$('#vsA').classList.add('hidden');speak(q)}
+$('#vsNext').onclick=vsNew;
+$('#vsAns').onclick=()=>{if(!vsPair)return;const [a,b]=vsPair;const A=AN[a.an],B=AN[b.an];
+  const t=A===B?`They are the same! Two ${a.an}s! 😄`:A.w>B.w?`${cap(art(a.an))} is bigger than ${art(b.an)}!`:`${cap(art(b.an))} is bigger than ${art(a.an)}!`;
+  $('#vsA').textContent=t;$('#vsA').classList.remove('hidden');speak(t)};
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+loadSlot();renderWU();renderSquadBar();
+
+/* ===== 2. MAP ===== */
+const MAPI=['🐾','🗺️','🧩','🦒','🔁','🎬','🔍','🔊','📖','⏱','🐞','🕵️','🎲','🥇'];
+$('#qmap').innerHTML=pages.map((p,i)=>`<button class="mstop" data-g="${i}"><span class="e">${MAPI[i]}</span>${i+1}. ${esc(p.dataset.title.split(':')[0])}</button>`).join('');
+$('#qmap').onclick=e=>{const b=e.target.closest('.mstop');if(b)go(+b.dataset.g)};
+$('#feel').innerHTML=listHTML(["🐘🐭 An elephant is {*bigger|smaller} than a mouse.","🐆🐢 A cheetah is {*faster|slower} than a tortoise.","🦒🐇 A giraffe is {*taller|shorter} than a rabbit.","🐌🐎 A snail is {*slower|faster} than a horse.","🍦🥦 Ice cream is {better|worse} than broccoli. 😉 (your choice!)".replace('{better|worse}','{*better|*worse}')]);
+/* allow both answers in the last (opinion) item */
+(function(){const g=$$('#feel .opts').pop();if(g){g.dataset.ans='';g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||g.classList.contains('done'))return;b.classList.add('ok');g.classList.add('done');reward();toast('Good! It is your opinion 😊');checkLi(b.closest('li'))},true)}})();
+
+/* ===== 3. TILES (Lesson 4 words) ===== */
+const TPICS=[['🏊','swim'],['🏃','run'],['🐸','jump'],['🧗','climb'],['🦩','hop'],['⚽','kick a ball'],['🚴','ride a bike'],['🛹','skateboard'],['🛼','rollerblade'],['🤿','dive'],['🤹','juggle'],['🪖','wear a helmet'],['🔥','lava'],['🛝','slide'],['🪢','rope'],['🤝','team']];
+const TCOL=['#2F8F5B','#F2683C','#3BA7D9','#6E5BB8','#D94F70','#C98F00'];
+const TG={order:shuffle(TPICS.map((_,i)=>i)),i:0,opened:0,done:false,said:new Set(),goal:0,goalHit:false};const GOAL=40;
+function tPic(){return TPICS[TG.order[TG.i%TG.order.length]]}
+function tRound(){const [e,w]=tPic();TG.opened=0;TG.done=false;TG.said=new Set();
+  $('#tPic').innerHTML=`<span class="e">${e}</span><span class="cap hidden" id="tCap">${esc(w)}</span>`;
+  $('#tiles').innerHTML=Array.from({length:16},(_,k)=>`<button class="tile" style="--c:${TCOL[(k+Math.floor(k/4))%TCOL.length]}">${k+1}</button>`).join('');
+  $('#tFrames').innerHTML='';tStatus('🧩 Name a tile number! / Називайте номер плитки!');tRenderSquad()}
+function tStatus(h){$('#tStatus').innerHTML=h}
+function tGoal(n){TG.goal+=n;$('#goalBar').style.width=Math.min(100,TG.goal/GOAL*100)+'%';$('#goalTxt').textContent=`${TG.goal} / ${GOAL} 🏅`;if(!TG.goalHit&&TG.goal>=GOAL){TG.goalHit=true;toast('🥇 Team goal! Well done!')}}
+const isVerb=w=>!['lava','slide','rope','team'].includes(w);
+function tReveal(){$$('#tiles .tile').forEach(t=>t.classList.add('open'));$('#tCap').classList.remove('hidden');const w=tPic()[1];
+  const fr=isVerb(w)?[`I can ${w}.`,`I can't ${w}.`,`Can you ${w}?`]:w==='lava'?["You mustn't touch the lava!"]:w==='team'?['We are a team!']:[`I can see a ${w}.`];
+  $('#tFrames').innerHTML=fr.map(s=>`<button data-say="${esc(s)}">🔊 ${esc(s)}</button>`).join('')}
+$('#tiles').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t||t.classList.contains('open'))return;t.classList.add('open');TG.opened++;
+  tStatus(`Tiles open: <b>${TG.opened}</b> · ${TG.opened<=4?'5 🏅':TG.opened<=8?'3 🏅':'1 🏅'} if you guess now!`)});
+$('#tGot').onclick=()=>{if(TG.done)return;TG.done=true;const p=TG.opened<=4?5:TG.opened<=8?3:1;reward(p);tGoal(p);tReveal();speak(tPic()[1]);tStatus(`✅ +${p} 🏅! Now everyone says a sentence!`)};
+$('#tShow').onclick=()=>{TG.done=true;tReveal();speak(tPic()[1]);tStatus('👀 Now say a sentence!')};
+$('#tNext').onclick=()=>{TG.i++;tRound()};
+function tRenderSquad(){$('#tSquad').innerHTML=squad().map(m=>`<button class="sqchip${TG.said.has(m.name)?' said':''}" data-n="${esc(m.name)}">${AN[m.an].e} ${esc(m.name)}</button>`).join('')}
+$('#tSquad').addEventListener('click',e=>{const b=e.target.closest('.sqchip');if(!b||TG.said.has(b.dataset.n))return;TG.said.add(b.dataset.n);b.classList.add('said');reward();tGoal(1)});
+tRound();tGoal(0);
+
+/* ===== 4. CARDS ===== */
+const DECKS={
+ animals:[['🐘','elephant','слон','An elephant is bigger than a horse.'],['🐭','mouse','миша','A mouse is smaller than a cat.'],['🦒','giraffe','жирафа','A giraffe is taller than a tree!'],['🐆','cheetah','гепард','A cheetah is faster than a lion.'],['🐢','tortoise','черепаха','A tortoise is slower than a rabbit.'],['🐌','snail','равлик','A snail is very slow.'],['🐋','whale','кит','A whale is bigger than an elephant.'],['🐎','horse','кінь','A horse is faster than a cow.'],['🐒','monkey','мавпа','A monkey is funnier than a tortoise.'],['🐇','rabbit','кролик','A rabbit is faster than a tortoise.'],['🦘','kangaroo','кенгуру','A kangaroo can jump very high.'],['🐊','crocodile','крокодил','A crocodile is longer than a snake.'],['🦛','hippo','бегемот','A hippo is heavier than a horse.'],['🦓','zebra','зебра','A zebra is faster than a hippo.']],
+ kitchen:[['🍽️','plate','тарілка','This plate is bigger than that plate.'],['🥛','glass','склянка','The green glass is bigger than the orange glass.'],['🫖','jug','глечик','The brown jug is older than the pink jug.'],['🔪','knife','ніж','The red knife is longer than the black knife.'],['🍴','fork','виделка','The blue fork is longer than the yellow fork.'],['🥄','spoon','ложка','The purple spoon is shorter than the red spoon.'],['✨','clean → cleaner','чистий → чистіший','My plate is cleaner than your plate!'],['🆕','new → newer','новий → новіший','The pink fork is newer than the blue fork.']],
+ adj:[['🐘','big','великий','bigger','small'],['🐭','small','маленький','smaller','big'],['🦒','tall','високий','taller','short'],['🐆','fast','швидкий','faster','slow'],['🐢','slow','повільний','slower','fast'],['🏋️','strong','сильний','stronger','weak'],['🪨','heavy','важкий','heavier','light'],['🐍','long','довгий','longer','short'],['😀','happy','щасливий','happier','sad'],['🤡','funny','смішний','funnier','—'],['👍','good','добрий, гарний','better','bad'],['👎','bad','поганий','worse','good']]};
+function showDeck(k){$$('.deckbtn').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  $('#cards').innerHTML=DECKS[k].map(d=>{const [e,w,u]=d;const ex=k==='adj'?`${w} → ${d[3]}`:d[3];const opp=k==='adj'&&d[4]!=='—'?`<span class="opp">↔ ${d[4]}</span>`:'';
+    return `<div class="flip" tabindex="0"><div class="flip-in">
+    <div class="face front"><button class="say" data-say="${esc(w)}">🔊</button><div class="emo">${e}</div><b>${esc(w)}</b>${opp}</div>
+    <div class="face back"><button class="say" data-say="${esc(k==='adj'?w+'. '+d[3]:ex)}">🔊</button><div class="ukb">${esc(u)}</div><div class="ex">${esc(ex)}</div><button class="add${myList.has(w)?' added':''}" data-w="${esc(w)}" data-u="${esc(u)}">${myList.has(w)?'✔ In My List':'➕ Add to My List'}</button></div></div></div>`}).join('')}
+$$('.deckbtn').forEach(b=>b.onclick=()=>showDeck(b.dataset.k));
+$('#cards').addEventListener('click',e=>{const a=e.target.closest('.add');if(a){e.stopPropagation();addWord(a.dataset.w,a.dataset.u);a.classList.add('added');a.textContent='✔ In My List';return}
+  const f=e.target.closest('.flip');if(f)f.classList.toggle('flipped')});
+$('#cards').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=e.target.closest('.flip');if(f)f.classList.toggle('flipped')}});
+showDeck('animals');
+
+/* ===== 5. OPPOSITES ===== */
+(function(){const L=[['🐌','slow'],['🦒','tall'],['🐘','heavy'],['🐆','fast'],['🐭','small'],['🐒','funny']];const opts=['slow','tall','heavy','fast','small','funny','short','light'];
+  $('#labs').innerHTML=L.map(([e,w])=>{const others=shuffle(opts.filter(x=>x!==w)).slice(0,3);
+    return `<div class="lab"><span class="e">${e}</span><span class="ukx">It is very…</span><select class="gap" data-ans="${w}"><option value="">……</option>${shuffle([w,...others]).map(o=>`<option>${o}</option>`).join('')}</select></div>`}).join('')})();
+const OPP=[['big','small'],['tall','short'],['fast','slow'],['strong','weak'],['heavy','light'],['happy','sad'],['old','young'],['good','bad']];
+const TAGC=['#2F8F5B','#F2683C','#3BA7D9','#6E5BB8','#D94F70','#C98F00'];
+let mSel=null,mDone=0,mTotal=0;
+function mStart(){const ps=shuffle(OPP).slice(0,6);mSel=null;mDone=0;mTotal=ps.length;
+  $('#mPics').innerHTML=shuffle(ps.map((p,i)=>({p,i}))).map(({p,i})=>`<button class="mpic" data-i="${i}">${p[0]}<span class="tag"></span></button>`).join('');
+  $('#mWords').innerHTML=shuffle(ps.map((p,i)=>({p,i}))).map(({p,i})=>`<button class="mword" data-i="${i}">${p[1]}<span class="tag"></span></button>`).join('');
+  $('#mPics').dataset.w=JSON.stringify(ps.map(p=>p.join(' and ')));mInfo()}
+function mInfo(){$('#mInfo').textContent=`${mDone} / ${mTotal}`}
+function mClick(el){if(el.classList.contains('done'))return;const isL=el.classList.contains('mpic');speak(el.textContent);
+  if(!mSel||mSel.classList.contains('mpic')===isL){if(mSel)mSel.classList.remove('sel');mSel=el;el.classList.add('sel');return}
+  if(mSel.dataset.i===el.dataset.i){const col=TAGC[mDone%TAGC.length];[mSel,el].forEach(x=>{x.classList.remove('sel');x.classList.add('done');const t=x.querySelector('.tag');t.style.background=col;t.textContent=mDone+1});
+    mDone++;mInfo();reward();speak(JSON.parse($('#mPics').dataset.w)[+el.dataset.i]);if(mDone===mTotal)toast('🎉 All matched!');else yay()}
+  else{shake(el);shake(mSel);mSel.classList.remove('sel');oops()}mSel=null}
+$('#mPics').addEventListener('click',e=>{const b=e.target.closest('.mpic');if(b)mClick(b)});
+$('#mWords').addEventListener('click',e=>{const b=e.target.closest('.mword');if(b)mClick(b)});
+$('#mNew').onclick=mStart;mStart();
+let memOpen=[],memLock=false,memMoves=0,memPairs=0,memN=0;
+function memStart(){const cards=shuffle(DECKS.animals).slice(0,6);memN=cards.length;memOpen=[];memLock=false;memMoves=0;memPairs=0;
+  const tiles=shuffle(cards.flatMap((c,i)=>[{i,h:`<span class="emo">${c[0]}</span>`},{i,h:esc(c[1])}]));
+  $('#memo').innerHTML=tiles.map(t=>`<div class="mc" data-i="${t.i}" data-w="${esc(cards[t.i][1])}"><div class="mc-in"><div class="fc bk">🐾</div><div class="fc ft">${t.h}</div></div></div>`).join('');memInfo()}
+function memInfo(){$('#memInfo').textContent=`Pairs: ${memPairs} / ${memN} · Moves: ${memMoves}`}
+$('#memo').addEventListener('click',e=>{const c=e.target.closest('.mc');if(!c||memLock||c.classList.contains('up')||c.classList.contains('got'))return;
+  c.classList.add('up');memOpen.push(c);speak(c.dataset.w);
+  if(memOpen.length===2){memMoves++;const [a,b]=memOpen;
+    if(a.dataset.i===b.dataset.i){a.classList.add('got');b.classList.add('got');memPairs++;memOpen=[];reward();if(memPairs===memN)toast(`🎉 All pairs in ${memMoves} moves!`)}
+    else{memLock=true;setTimeout(()=>{a.classList.remove('up');b.classList.remove('up');memOpen=[];memLock=false},950)}memInfo()}});
+$('#memNew').onclick=memStart;memStart();
+
+/* ===== 6. VIDEO ===== */
+const VLINES=[["N","Ellie and Max. Who is better?",0.5,3.82],["N","This is Ellie. Ellie is an elephant. She is very big.",5.35,11.0],["N","This is Max. Max is a mouse. He is very small.",12.33,17.93],["E","Hello, Max! Look at me. I'm bigger than you!",18.51,24.14],["M","Yes, Ellie. But I'm faster than you!",24.72,29.04],["E","I'm taller than you. And I'm stronger!",29.62,33.72],["M","I'm smaller. But I'm happier!",34.3,38.03],["N","Oh no! Ellie's ball is in a small hole.",39.56,43.5],["E","My ball! The hole is too small for me.",44.63,48.82],["M","I can help! I'm smaller than you.",49.45,53.51],["M","Here's your ball!",55.84,57.53],["E","Thank you, Max!",58.11,59.8],["N","Now Max is hungry. The apples are high in the tree.",60.73,65.43],["M","Oh! The tree is taller than me!",66.26,70.13],["E","I can help! I'm taller than you.",71.86,75.5],["E","Here's an apple!",76.13,77.81],["M","Thank you, Ellie! Mmm, yummy!",80.04,84.42],["N","Big or small, fast or slow. Together, they are better!",85.35,90.25]];
+const WHO={N:'Story',E:'Ellie',M:'Max'};
+const vid=$('#vid');let segEnd=null,curLine=null;
+$('#pred').innerHTML=listHTML(["🐘🐭 Who is bigger? {*Ellie the elephant|Max the mouse}","🐘🐭 Who is faster? {*Max the mouse|Ellie the elephant}","🤔 Who can help a friend? {*both of them|nobody}"]);
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function vUI(){$('#vPlay').textContent=vid.paused?'▶ Play':'⏸ Pause';$('#vProgBar').style.width=(vid.duration?vid.currentTime/vid.duration*100:0)+'%';$('#vTime').textContent=`${fmt(vid.currentTime)} / ${fmt(vid.duration)}`}
+function vToggle(){if(vid.paused){segEnd=null;vid.play().catch(()=>toast('Натисни ще раз ▶'))}else vid.pause()}
+$('#vPlay').onclick=vToggle;vid.onclick=vToggle;
+$('#vBack').onclick=()=>{vid.currentTime=Math.max(0,vid.currentTime-5)};
+['play','pause','timeupdate','loadedmetadata'].forEach(ev=>vid.addEventListener(ev,vUI));
+vid.addEventListener('timeupdate',()=>{if(segEnd!=null&&vid.currentTime>=segEnd){vid.pause();segEnd=null;if(curLine)curLine.classList.remove('playing')}});
+vid.addEventListener('ended',()=>toast('🎬 The end! Now the missions ⬇️'));
+vid.addEventListener('error',()=>toast('Відео не знайдено: поклади файл lesson-05-ellie-and-max.mp4 поруч з уроком'));
+$('#vProg').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(vid.duration)vid.currentTime=(e.clientX-r.left)/r.width*vid.duration};
+$('#vSubs').onclick=e=>{const on=$('#vcover').classList.toggle('hidden');e.target.classList.toggle('on',!on);e.target.textContent=on?'🙈 Hide subtitles':'👀 Show subtitles'};
+$('#vSlow').onclick=e=>{const s=vid.playbackRate===1;vid.playbackRate=s?.8:1;e.target.classList.toggle('on',s)};
+$('#vFull').onclick=()=>{const w=$('.vwrap');try{(w.requestFullscreen||w.webkitRequestFullscreen).call(w)}catch(err){}};
+$$('.vtab').forEach(b=>b.onclick=()=>{$$('.vtab').forEach(x=>x.classList.toggle('on',x===b));['tf','ord','find','say'].forEach(k=>$('#vp'+cap(k)).classList.toggle('hidden',b.dataset.v!==k))});
+/* true / false */
+const TF=[["Ellie is bigger than Max.",1],["Max is faster than Ellie.",1],["Ellie is smaller than Max.",0,"Ellie is bigger than Max."],["Ellie's ball is in a big hole.",0,"The ball is in a small hole."],["Max helps Ellie with the ball.",1],["The tree is smaller than Max.",0,"The tree is taller than Max."],["Ellie gives Max an apple.",1],["Together they are better.",1]];
+$('#tfList').innerHTML=TF.map((x,i)=>`<div class="tf" data-i="${i}"><button class="say" data-say="${esc(x[0])}">🔊</button><span class="q">${esc(x[0])}</span><button class="tb" data-a="1">✅ True</button><button class="tb" data-a="0">❌ False</button></div>`).join('');
+$('#tfList').addEventListener('click',e=>{const b=e.target.closest('.tb');if(!b)return;const row=b.closest('.tf');if(row.classList.contains('right'))return;const x=TF[+row.dataset.i];
+  if(+b.dataset.a===x[1]){row.classList.add('right');b.classList.add('pick');reward();yay();if(!x[1]){row.insertAdjacentHTML('beforeend',`<span class="fixit">✔ ${esc(x[2])} <button class="say" data-say="${esc(x[2])}">🔊</button></span>`);speak(x[2])}}
+  else{shake(row);oops(x[1]?'Watch again — it is true! 🎬':'Hmm… is it true? 🎬')}});
+/* order */
+const ORD=[['🐘','Ellie: «I\'m bigger than you!»'],['💨','Max: «I\'m faster than you!»'],['⚽','The ball is in a small hole.'],['🐭','Max gets the ball.'],['🍎','Max is hungry.'],['🤝','Ellie gives Max an apple.']];
+let ordNext=0;
+function ordRender(){ordNext=0;$('#ordMsg').textContent='';$('#ordList').innerHTML=shuffle(ORD.map((o,i)=>({o,i}))).map(({o,i})=>`<button class="oc" data-i="${i}"><span class="n"></span><span class="e">${o[0]}</span>${esc(o[1])}</button>`).join('')}
+$('#ordList').addEventListener('click',e=>{const c=e.target.closest('.oc');if(!c||c.classList.contains('set'))return;
+  if(+c.dataset.i===ordNext){c.classList.add('set');c.querySelector('.n').textContent=++ordNext;reward();speak(noEmo(ORD[+c.dataset.i][1]).replace(/[«»]/g,''));if(ordNext===ORD.length){$('#ordMsg').textContent='🎉 Perfect order!';toast('🎉 Perfect order!')}}
+  else{shake(c);oops('Not yet! What happens before? 🤔')}});
+$('#ordReset').onclick=ordRender;ordRender();
+/* find the word */
+const FIND_OK=['bigger','faster','taller','stronger','smaller','happier','better'],FIND_NO=['slower','longer','funnier','heavier'];
+$('#fT').textContent=FIND_OK.length;let fN=0;
+$('#fGrid').innerHTML=shuffle([...FIND_OK,...FIND_NO]).map(w=>`<button class="wb" data-w="${w}">${w}</button>`).join('');
+$('#fGrid').addEventListener('click',e=>{const b=e.target.closest('.wb');if(!b||b.classList.contains('ok'))return;speak(b.dataset.w);
+  if(FIND_OK.includes(b.dataset.w)){b.classList.add('ok');fN++;$('#fN').textContent=fN;reward();if(fN===FIND_OK.length)toast('🔍 All the words! Super ears!');else yay()}else{shake(b);oops('Not in the cartoon 🙂')}});
+/* say it */
+$('#sayList').innerHTML=VLINES.map((l,i)=>`<li data-i="${i}"><button class="say" data-l="${i}">▶</button><span class="who w-${l[0]}">${WHO[l[0]]}</span><span>${esc(l[1])}</span></li>`).join('');
+$('#sayList').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;const l=VLINES[+b.dataset.l];$$('#sayList li').forEach(x=>x.classList.remove('playing'));curLine=b.closest('li');curLine.classList.add('playing');
+  vid.currentTime=Math.max(0,l[2]-.15);segEnd=l[3]+.25;vid.play().catch(()=>{speak(l[1])});$('.vwrap').scrollIntoView({behavior:'smooth',block:'center'})});
+
+/* ===== 7. DETECTIVE ===== */
+const DLINES=[['Ellie',"I'm {bigger|c} {than|t} you!"],['Max',"But I'm {faster|c} {than|t} you!"],['Ellie',"I'm {taller|c} {than|t} you. And I'm {stronger|c}!"],['Max',"I'm {smaller|c}. But I'm {happier|c}!"],['Max',"The tree is {taller|c} {than|t} me!"],['Story',"Together, they are {better|c}!"]];
+$('#dText').innerHTML=DLINES.map(([w,s])=>`<p><span class="who">${w}:</span>`+s.split(/(\{[^}]+\})/).map(part=>{const m=part.match(/^\{([^|]+)\|(\w)\}$/);if(m)return `<span class="tk" data-k="${m[2]}">${esc(m[1])}</span>`;
+  return part.split(/(\s+)/).map(x=>/^\s+$/.test(x)||!x?x:`<span class="tk" data-k="">${esc(x)}</span>`).join('')}).join('')+'</p>').join('');
+const DSTEP=[['c','Step 1: Click the <b>-er</b> words 🟠 (and one tricky word!)'],['t','Step 2: Click <b>than</b> 🔵 — the word after']];
+let ds=0,dn=0;
+function dTot(){return $$(`#dText .tk[data-k="${DSTEP[ds][0]}"]`).length}
+function dLabel(){if(ds>1){$('#dTask').innerHTML='🎉 Detective work done!';$('#dc').classList.add('hidden');return}$('#dTask').innerHTML=DSTEP[ds][1];$('#dc').textContent=`${dn} / ${dTot()}`}
+$('#dText').addEventListener('click',e=>{const t=e.target.closest('.tk');if(!t||ds>1)return;const want=DSTEP[ds][0];if(t.className.includes('f-'))return;
+  if(t.dataset.k===want){t.classList.add('f-'+want);reward();dn++;speak(t.textContent);
+    if(dn===dTot()){ds++;dn=0;if(ds>1){toast('🔍 Now THINK…');$('#dThink').classList.remove('hidden')}else toast('🎉 Step done!')}else yay();dLabel()}
+  else{t.classList.add('miss');setTimeout(()=>t.classList.remove('miss'),400);oops(ds?'Look for «than» 🔍':'Look for the -er words 🔍 (better too!)')}});
+$('#dReveal').onclick=()=>$('#dAns').classList.remove('hidden');
+dLabel();
+function sortGame(bankEl,basketsEl,items,cats,onDone){
+  bankEl.innerHTML='';basketsEl.innerHTML=cats.map(c=>`<div class="basket ${c.cls}" data-cat="${c.id}"><h3>${c.label}</h3></div>`).join('');
+  shuffle(items).forEach((it,i)=>{const c=document.createElement('span');c.className='chip';c.innerHTML=it.h||esc(it.t);c.dataset.cat=it.c;c.dataset.sp=it.say||it.t;c.draggable=true;c.id=bankEl.id+'_'+i;bankEl.appendChild(c)});
+  let sel=null,left=items.length;
+  function place(chip,b){if(chip.classList.contains('placed'))return;
+    if(chip.dataset.cat===b.dataset.cat){b.appendChild(chip);chip.classList.remove('sel');chip.classList.add('placed');chip.draggable=false;reward();left--;if(!left){toast('🎉 All sorted!');onDone&&onDone()}}
+    else{shake(chip);oops()}sel=null}
+  bankEl.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;if(sel)sel.classList.remove('sel');sel=c===sel?null:c;if(sel)c.classList.add('sel')});
+  basketsEl.addEventListener('click',e=>{const b=e.target.closest('.basket');if(b&&sel)place(sel,b)});
+  bankEl.addEventListener('dragstart',e=>{const c=e.target.closest('.chip');if(c)e.dataTransfer.setData('text',c.id)});
+  basketsEl.querySelectorAll('.basket').forEach(b=>{b.addEventListener('dragover',e=>{e.preventDefault();b.classList.add('over')});b.addEventListener('dragleave',()=>b.classList.remove('over'));
+    b.addEventListener('drop',e=>{e.preventDefault();b.classList.remove('over');const c=document.getElementById(e.dataTransfer.getData('text'));if(c)place(c,b)})})}
+const SORT7=[['tall','taller','a'],['fast','faster','a'],['strong','stronger','a'],['small','smaller','a'],['long','longer','a'],['big','bigger','b'],['hot','hotter','b'],['sad','sadder','b'],['happy','happier','c'],['funny','funnier','c'],['heavy','heavier','c'],['good','better','d'],['bad','worse','d']];
+sortGame($('#bank7'),$('#baskets7'),SORT7.map(([a,b,c])=>({h:`${a} → <b>${b}</b>`,t:`${a}. ${b}`,c})),
+ [{id:'a',label:'1) + er<small>tall → taller</small>',cls:'b1'},{id:'b',label:'2) 2 letters + er<small>big → bigger</small>',cls:'b2'},{id:'c',label:'3) y → ier<small>happy → happier</small>',cls:'b3'},{id:'d',label:'4) a new word!<small>good → better</small>',cls:'b4'}],
+ ()=>{$('#rc1').classList.remove('rulehide');$('#rcLock').textContent='🔓 The Rule Card is open! Fill it in.';toast('🔓 Rule Card is open!')});
+document.addEventListener('click',e=>{const c=e.target.closest('#bank7 .chip');if(c)speak(c.dataset.sp)});
+$('#rc1').innerHTML=listHTML(["tall → [*taller|tallier|more tall]","big → [*bigger|biger|bigier]","happy → [*happier|happyer|more happy]","good → [*better|gooder|more good]","Ellie is bigger [*than|that|then] Max.","🇺🇦 than = [*ніж|тоді|то]"],'rc1');
+
+/* ===== 8. SOUND LAB ===== */
+const PAIRS=[['tall','taller'],['fast','faster'],['small','smaller'],['strong','stronger'],['big','bigger'],['happy','happier'],['funny','funnier'],['good','better']];
+$('#pairs').innerHTML=PAIRS.map(([a,b])=>{const i=b.lastIndexOf('er');return `<div class="pr"><span class="w">${a} → ${b.slice(0,i)}<u>${b.slice(i)}</u></span><button class="say" data-say="${a}. ${b}. ${b}.">🔊</button></div>`}).join('');
+const MAKE=[['tall','er','taller'],['big','double','bigger'],['happy','ier','happier'],['slow','er','slower'],['hot','double','hotter'],['funny','ier','funnier'],['good','new','better'],['long','er','longer']];
+const ENDS={er:'+ er',double:'double + er',ier:'y → ier',new:'new word'};
+$('#maker').innerHTML=MAKE.map(([w,k,r],i)=>`<div class="mk" data-i="${i}"><div class="base">${w}</div><div class="res">?</div><div class="ends">${Object.entries(ENDS).map(([kk,l])=>`<button data-k="${kk}">${l}</button>`).join('')}</div></div>`).join('');
+$('#maker').addEventListener('click',e=>{const b=e.target.closest('.ends button');if(!b)return;const c=b.closest('.mk');if(c.classList.contains('done'))return;const [w,k,r]=MAKE[+c.dataset.i];
+  if(b.dataset.k===k){c.classList.add('done');c.querySelector('.res').textContent=r;speak(`${w}. ${r}`);reward();yay()}else{shake(c);oops(k==='double'?'Hmm… look at the last letters 👀':k==='ier'?'Look: it ends in y! 👀':k==='new'?'This one is special ✨':'Just add -er 🙂')}});
+const DICT=[['heavier','/ˈhev.i.ər/','heavier'],['stronger','/ˈstrɒŋ.ɡər/','stronger'],['than','/ðæn/ · /ðən/','than'],['giraffe','/dʒɪˈrɑːf/','giraffe'],['tortoise','/ˈtɔː.təs/','tortoise'],['cheetah','/ˈtʃiː.tə/','cheetah']];
+const dDone=store.get('pc5_dict',{});
+$('#dict').innerHTML=DICT.map(([w,ipa,slug],i)=>`<div class="dc${dDone[i]&&dDone[i].length===3?' done':''}" data-i="${i}"><div class="row" style="justify-content:space-between"><span class="w">${w}</span><button class="say" data-say="${w}">🔊</button></div><span class="ipa">${ipa}</span><br>
+  <a href="https://dictionary.cambridge.org/dictionary/english/${slug}" target="_blank" rel="noopener">📖 Open the dictionary ↗</a>
+  ${['I found UK 🔊','I listened 3 times','I said it to my group'].map((s,k)=>`<label><input type="checkbox" data-k="${k}"${dDone[i]&&dDone[i].includes(k)?' checked':''}> ${s}</label>`).join('')}</div>`).join('');
+$('#dict').addEventListener('change',e=>{const c=e.target.closest('.dc');if(!c)return;const i=+c.dataset.i;const ks=[...c.querySelectorAll('input:checked')].map(x=>+x.dataset.k);dDone[i]=ks;store.set('pc5_dict',dDone);
+  if(e.target.checked)reward();if(ks.length===3&&!c.classList.contains('done')){c.classList.add('done');toast('📖 Dictionary detective! 🕵️')}else if(ks.length<3)c.classList.remove('done')});
+
+/* ===== 9. READING ===== */
+const STORY=["It is Sports Day | at the zoo.","First, there is a race.","Cheetah is faster | than Horse.","Tortoise is slow, | but Snail is slower | than Tortoise.","Then there is a jumping game.","Kangaroo jumps higher | than Rabbit.","Giraffe is taller | than all the animals.","She gets the red ball | from the tree.","Elephant is bigger | and stronger than Tiger.","She carries the big blue box.","After the games, | at five o'clock, | the animals have a picnic | with water and fruit.","\"Our Sports Day | is better than last year!\" | says Monkey."];
+const PLAIN=STORY.join(' ').replace(/ \| /g,' ');
+const COMP=new Set(['faster','slower','higher','taller','bigger','stronger','better']);
+const EMO={zoo:'🦁',race:'🏁',cheetah:'🐆',horse:'🐎',tortoise:'🐢',snail:'🐌',kangaroo:'🦘',rabbit:'🐇',giraffe:'🦒',ball:'🔴',tree:'🌳',elephant:'🐘',tiger:'🐅',box:'📦',picnic:'🧺',water:'💧',fruit:'🍎',monkey:'🐒'};
+let huntQ=null,erN=0;const erFound=new Set();
+(function(){const used=new Set();let id=0;
+  $('#story').innerHTML=STORY.map((s,si)=>`<span class="sent" data-s="${si}">`+s.split(' | ').map(ph=>ph.split(' ').map(w=>{const k=w.toLowerCase().replace(/[^a-z']/g,'');
+    const emo=EMO[k]&&!used.has(k)?(used.add(k),`<span class="emo">${EMO[k]}</span>`):'';
+    return `<span class="w" data-id="${id++}" data-c="${COMP.has(k)?1:0}" data-k="${k}">${esc(w)}</span>${emo}`}).join(' ')).join(' <span class="sl">/</span> ')+'</span>').join(' ')})();
+const ER_T=$$('#story .w[data-c="1"]').length;$('#erT').textContent=ER_T;
+$('#hSlash').onclick=e=>{e.target.classList.toggle('on');$('#story').classList.toggle('noslash')};
+$('#hEmo').onclick=e=>{e.target.classList.toggle('on');$('#story').classList.toggle('noemo')};
+$('#readAll').onclick=()=>speak(PLAIN);
+let rTab='er';
+$$('.rtab').forEach(b=>b.onclick=()=>{rTab=b.dataset.t;$$('.rtab').forEach(x=>x.classList.toggle('on',x===b));
+  $('#paneEr').classList.toggle('hidden',rTab!=='er');$('#paneDiff').classList.toggle('hidden',rTab!=='diff');$('#paneQ').classList.toggle('hidden',rTab!=='q');
+  if(rTab!=='q'){huntQ=null;$('#story').classList.remove('hunting');$$('.qcard').forEach(q=>q.classList.remove('active'))}});
+$('#story').addEventListener('click',e=>{
+  if(huntQ!=null){const s=e.target.closest('.sent');if(!s)return;const q=QS[huntQ];
+    if(+s.dataset.s===q.p){s.classList.add('proof');const c=$(`.qcard[data-q="${huntQ}"]`);c.classList.add('solved');c.classList.remove('active');c.querySelector('.pf').outerHTML='<b style="color:var(--ok)">✔ Proof found!</b>';
+      reward(2);speak(noEmo(s.textContent).replace(/ \/ /g,' '));huntQ=null;$('#story').classList.remove('hunting');setTimeout(()=>s.classList.remove('proof'),2500)}
+    else{shake(s);oops('Not this sentence 🔍')}return}
+  if(rTab!=='er')return;const w=e.target.closest('.w');if(!w||erFound.has(w.dataset.id))return;
+  if(w.dataset.c==='1'){erFound.add(w.dataset.id);w.classList.add('found');erN++;$('#erN').textContent=erN;reward();speak(w.dataset.k);if(erN===ER_T)toast('🔍 All the comparatives!');else yay()}
+  else{w.classList.add('miss');setTimeout(()=>w.classList.remove('miss'),400);oops(/er$/.test(w.dataset.k)?`Tricky! «${w.dataset.k}» ends in -er, but it is not a comparative 🙂`:'Not a comparative 🙂')}});
+/* differences: positions in % of scene */
+const SCN=[{e:'🌳',x:16,y:58,s:20},{e:'🦒',x:28,y:62,s:16},{e:'🟡',x:14,y:30,s:5,d:0},{e:'🐘',x:52,y:70,s:15},{e:'🟩',x:63,y:72,s:7,d:1},{e:'🕒',x:88,y:22,s:9,d:2},{e:'🦘',x:78,y:80,s:9,d:3},{e:'🐇',x:90,y:48,s:8,d:3},{e:'🐆',x:38,y:92,s:9},{e:'🐎',x:24,y:94,s:9},{e:'🐒',x:70,y:46,s:8},{e:'🧺',x:80,y:94,s:7}];
+const DIFFS=['Text: the RED ball. Picture: the ball is yellow.','Text: the big BLUE box. Picture: the box is green.','Text: at FIVE o\'clock. Picture: the clock says three.','Text: Kangaroo jumps HIGHER than Rabbit. Picture: Rabbit is higher!'];
+$('#rScene').innerHTML=`<div class="scene">${SCN.map((it,i)=>`<span class="it" data-i="${i}" style="left:${it.x}%;top:${it.y}%;font-size:${it.s}cqw">${it.e}</span>`).join('')}</div>`;
+const rdFound=new Set();
+$('#rScene').addEventListener('click',e=>{const it=e.target.closest('.it');if(!it)return;const d=SCN[+it.dataset.i].d;
+  if(d==null){shake(it);oops('Same as the text 🙂');return}if(rdFound.has(d))return;rdFound.add(d);
+  $$('#rScene .it').forEach(x=>{if(SCN[+x.dataset.i].d===d)x.classList.add('mark')});
+  $('#rdList').insertAdjacentHTML('beforeend',`<li>${esc(DIFFS[d])} <button class="say" data-say="${esc(DIFFS[d])}">🔊</button></li>`);$('#rdN').textContent=rdFound.size;reward();
+  if(rdFound.size===4)toast('🎉 All 4 differences!');else yay()});
+const QS=[{q:'Who is faster, Cheetah or Horse?',o:['Cheetah','Horse'],a:0,p:2},{q:'Who is slower, Snail or Tortoise?',o:['Snail','Tortoise'],a:0,p:3},{q:'Who is taller than all the animals?',o:['Giraffe','Elephant'],a:0,p:6},{q:'Who is stronger, Elephant or Tiger?',o:['Elephant','Tiger'],a:0,p:8},{q:'When is the picnic?',o:["at five o'clock","at three o'clock"],a:0,p:10}];
+$('#qList').innerHTML=QS.map((q,i)=>`<div class="qcard" data-q="${i}"><b>${i+1}. ${esc(q.q)}</b> <button class="say" data-say="${esc(q.q)}">🔊</button><div><span class="opts" data-ans="${esc(q.o[q.a])}">${shuffle(q.o).map(o=>`<button class="opt">${esc(o)}</button>`).join('')}</span></div><button class="btn small pf" disabled>🔍 Find the proof</button></div>`).join('');
+$('#qList').addEventListener('solved',e=>{const c=e.target.closest('.qcard');if(c)c.querySelector('.pf').disabled=false});
+$('#qList').addEventListener('click',e=>{const b=e.target.closest('.pf');if(!b||b.disabled)return;const c=b.closest('.qcard');huntQ=+c.dataset.q;$$('.qcard').forEach(x=>x.classList.toggle('active',x===c));$('#story').classList.add('hunting');toast('🔍 Click the sentence in the text!')});
+
+/* ===== 10. RECORD ===== */
+const RW=PLAIN.split(/\s+/).filter(Boolean);
+$('#rtext').innerHTML=RW.map((w,i)=>`<span class="rw" data-i="${i}">${esc(w)}</span>`).join(' ');
+const rec=store.get('pc5_reading',[null,null,null]);
+const prev4=store.get('pc4_reading',[]).filter(x=>x!=null);const prevBest=prev4.length?Math.max(...prev4):null;
+let rTry=0,rState='idle',rSec=0,rTimer=null,rErr=0;const TRYL=['1 👩‍🏫 teacher','2 👫 buddy','3 🦸 alone'];
+function renderTries(){const vals=rec.filter(x=>x!=null);const mx=Math.max(80,prevBest||0,...vals);
+  $('#bars').innerHTML=(prevBest?`<div class="barc"><b style="color:#999">${prevBest}</b><div class="rbar prev" style="height:${Math.round(prevBest/mx*130)}px"></div><span>Lesson 4 best</span></div>`:'')+
+    rec.map((v,i)=>`<div class="barc"><b>${v??'—'}</b><div class="rbar" style="height:${v?Math.round(v/mx*130):4}px"></div><span>${TRYL[i]}</span></div>`).join('');
+  $('#growth').innerHTML=vals.length>1&&vals[vals.length-1]>vals[0]?`🚀 +${vals[vals.length-1]-vals[0]} words per minute!`:vals.length?'words per minute / слів за хвилину':''}
+renderTries();
+function selTry(t){rTry=t;$$('.try').forEach(b=>b.classList.toggle('on',+b.dataset.t===t))}
+$$('.try').forEach(b=>b.onclick=()=>{if(rState==='running')return;selTry(+b.dataset.t)});
+function setErr(n){rErr=Math.max(0,n);$('#rErr').textContent=rErr}
+$('#errPlus').onclick=()=>setErr(rErr+1);$('#errMinus').onclick=()=>setErr(rErr-1);
+$('#rStart').onclick=()=>{if(rState==='running')return;rState='running';rSec=0;setErr(0);$$('.rw').forEach(x=>x.classList.remove('read'));$('#rtext').classList.remove('picking');
+  $('#rClock').textContent='60';$('#rMsg').textContent='📖 Read aloud! / Читай уголос!';
+  clearInterval(rTimer);rTimer=setInterval(()=>{rSec++;$('#rClock').textContent=60-rSec;if(rSec>=60){clearInterval(rTimer);rState='pick';$('#rClock').textContent='⏰';$('#rMsg').textContent='⏰ Time! Click the LAST word you read. / Натисни останнє прочитане слово.';$('#rtext').classList.add('picking')}},1000)};
+$('#rDone').onclick=()=>{if(rState!=='running')return;clearInterval(rTimer);$$('.rw').forEach(x=>x.classList.add('read'));finishRead(RW.length,Math.max(rSec,1))};
+$('#rtext').addEventListener('click',e=>{const w=e.target.closest('.rw');if(!w||rState!=='pick')return;const k=+w.dataset.i;$$('.rw').forEach(x=>x.classList.toggle('read',+x.dataset.i<=k));finishRead(k+1,60)});
+function finishRead(words,secs){rState='done';$('#rtext').classList.remove('picking');const wpm=Math.max(0,Math.round((words-rErr)*60/secs));
+  rec[rTry]=wpm;store.set('pc5_reading',rec);renderTries();$('#rMsg').innerHTML=`✅ ${words} words, ${rErr} mistakes → <b>${wpm}</b> words per minute`;reward(2);if(rTry<2)selTry(rTry+1)}
+
+/* ===== 11. PRACTICE ===== */
+$('#g11').innerHTML=listHTML(["🦒🐎 A giraffe is [*taller|tallier|more tall] than a horse.","🐘🐭 An elephant is [*bigger|biger|more big] than a mouse.","🐒🐢 A monkey is [*funnier|funnyer|more funny] than a tortoise.","🐆🦁 A cheetah is faster [*than|that|then] a lion.","🍕🥦 Pizza is [*better|gooder|more good] than broccoli!","🐢🐇 A tortoise is [*slower|faster] than a rabbit.","🪨🪶 A stone is [*heavier|heavyer|more heavy] than a feather.","🐍🐛 A snake is [*longer|longest|more long] than a worm.","🗺️ Ukraine is [*bigger|biggest|more big] than Poland.","🏞️ The Dnipro is [*longer|longger|more long] than the Desna.","🐭🐆 Mice are [*slower|slowwer|more slow] than cheetahs."]);
+function unscramble(el,list){el.innerHTML='<h3 class="t" style="margin:14px 0 4px">🧩 Build the sentence / Склади речення</h3>'+list.map(w=>{let s;do{s=shuffle(w)}while(s.join(' ')===w.join(' '));return `<div class="uns" data-w="${esc(w.join(' '))}"><div class="uline"></div><div class="ubank">${s.map(x=>`<button class="word">${esc(x)}</button>`).join('')}</div><button class="btn small uchk">✔ Check</button></div>`}).join('');
+  el.addEventListener('click',e=>{const box=e.target.closest('.uns');if(!box||box.classList.contains('solved'))return;const w=e.target.closest('.word');
+    if(w){(w.parentElement.classList.contains('ubank')?box.querySelector('.uline'):box.querySelector('.ubank')).appendChild(w);return}
+    if(e.target.closest('.uchk')){const got=[...box.querySelectorAll('.uline .word')].map(x=>x.textContent).join(' ');if(got===box.dataset.w){box.classList.add('solved');e.target.closest('.uchk').remove();speak(got);reward(2);yay()}else{shake(box);oops()}}})}
+unscramble($('#uns11'),[['A whale','is bigger','than','an elephant.'],['Max','is faster','than','Ellie.'],['My dog','is happier','than','my cat.'],['Summer','is better','than','winter!']]);
+const BUGS=[['🐘 Ellie','I am more bigger than you.',0,'I am bigger than you.'],['🐭 Max','I am faster than you!',1],['🦒 Giraffe','I am taler than a horse.',0,'I am taller than a horse.'],['🐒 Monkey','I am funnyer than a tortoise.',0,'I am funnier than a tortoise.'],['🐆 Cheetah','I am faster that a lion.',0,'I am faster than a lion.'],['🐢 Tortoise','I am slower than a rabbit.',1],['🦁 Lion','My cake is gooder than your cake.',0,'My cake is better than your cake.'],['🐇 Rabbit','A snail is slower than me.',1],['🐊 Crocodile','I am biger than a fish.',0,'I am bigger than a fish.']];
+const BUG_T=BUGS.filter(b=>!b[2]).length;let bugN=0;$('#bugT').textContent=BUG_T;
+$('#chat').innerHTML=BUGS.map((b,i)=>`<div class="msg" data-i="${i}"><span class="who">${b[0]}:</span><span class="tx">${esc(b[1])}</span><button class="okb" data-a="1">✅ OK</button><button class="bug" data-a="0">🐞 Bug</button></div>`).join('');
+$('#chat').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const m=b.closest('.msg');if(m.classList.contains('done'))return;const d=BUGS[+m.dataset.i];
+  if(+b.dataset.a===d[2]){m.classList.add('done');if(!d[2]){m.classList.add('wasbug');bugN++;$('#bugN').textContent=bugN;m.insertAdjacentHTML('beforeend',`<div class="fix">🔧 ${esc(d[3])} <button class="say" data-say="${esc(d[3])}">🔊</button></div>`);speak(d[3])}else speak(d[1]);
+    m.querySelectorAll('button[data-a]').forEach(x=>x.remove());reward();if(bugN===BUG_T&&!d[2])toast('🐞 All bugs fixed!');else yay()}
+  else{shake(m);oops(d[2]?'Look again — it is OK 🙂':'Look again — there is a bug 🐞')}});
+
+/* ===== 12. MYSTERY + TOP CARDS ===== */
+const QADJ={bigger:['w',1],smaller:['w',-1],heavier:['w',1],faster:['speed',1],slower:['speed',-1],taller:['h',1]};
+let secret=null,out=new Set(),mTurn=0;
+function mStartGame(){secret=ANIMALS[Math.floor(Math.random()*ANIMALS.length)];out=new Set();$('#qLog').innerHTML='';$('#qAns').innerHTML='';renderAgrid()}
+function renderAgrid(win){$('#agrid').innerHTML=ANIMALS.map(a=>`<button class="an${out.has(a.k)?' out':''}${win===a.k?' win':''}" data-k="${a.k}"><span class="e">${a.e}</span>${a.k}</button>`).join('')}
+$('#qAdj').innerHTML=Object.keys(QADJ).map(k=>`<option>${k}</option>`).join('');
+$('#qAn').innerHTML=ANIMALS.map(a=>`<option value="${a.k}">${art(a.k)}</option>`).join('');
+$('#qGuess').innerHTML=ANIMALS.map(a=>`<option value="${a.k}">${art(a.k)}</option>`).join('');
+$('#qAn').value='horse';
+function mTurnRender(){const s=squad();$('#mTurn').innerHTML=`Asks: <b>${AN[s[mTurn%s.length].an].e} ${esc(s[mTurn%s.length].name)}</b>`}
+$('#agrid').onclick=e=>{const b=e.target.closest('.an');if(!b)return;const k=b.dataset.k;out.has(k)?out.delete(k):out.add(k);b.classList.toggle('out')};
+$('#qAsk').onclick=()=>{const adj=$('#qAdj').value,k=$('#qAn').value,[f,dir]=QADJ[adj];const q=`Is it ${adj} than ${art(k)}?`;
+  if(secret.k===k){$('#qAns').innerHTML=`<div class="ans n">🤫 Hmm… it IS ${art(k)}? Make a guess! 🎯</div>`;speak(q);return}
+  const yes=dir>0?secret[f]>AN[k][f]:secret[f]<AN[k][f];const a=yes?'Yes, it is!':"No, it isn't.";
+  $('#qAns').innerHTML=`<div class="ans ${yes?'y':'n'}">${esc(q)} — <b>${a}</b></div>`;speak(q+' '+a);
+  $('#qLog').insertAdjacentHTML('beforeend',`<li>${esc(q)} <b>${yes?'✅ Yes':'❌ No'}</b></li>`);reward();mTurn++;mTurnRender()};
+$('#qGo').onclick=()=>{const k=$('#qGuess').value;if(k===secret.k){renderAgrid(k);const t=`Yes! It's ${art(k)}! ${secret.e}`;$('#qAns').innerHTML=`<div class="ans y">🎉 ${esc(t)}</div>`;speak(`Yes! It's ${art(k)}!`);reward(5);toast('🕵️ Super detectives!')}
+  else{out.add(k);renderAgrid();$('#qAns').innerHTML=`<div class="ans n">No, it isn't ${art(k)}. Ask more questions! 🤔</div>`;speak(`No, it isn't ${art(k)}.`)}mTurn++;mTurnRender()};
+$('#mNew').onclick=()=>{mStartGame();toast('🤫 I have a new animal!')};
+mStartGame();
+$$('.mtab').forEach(b=>b.onclick=()=>{$$('.mtab').forEach(x=>x.classList.toggle('on',x===b));$('#mysBox').classList.toggle('hidden',b.dataset.m!=='mys');$('#ttBox').classList.toggle('hidden',b.dataset.m!=='tt');ttTurnRender()});
+const CAT={speed:['🏃 Speed','km/h','faster'],h:['📏 Height','m','taller'],w:['⚖️ Weight','kg','heavier']};
+let TT={a:null,b:null,turn:0,score:[0,0],open:false};
+function ttPlayers(){const s=squad();return [s[TT.turn%s.length],s[(TT.turn+1)%s.length]]}
+function ttTurnRender(){const [p,q]=ttPlayers();$('#ttTurn').innerHTML=`A: <b>${AN[p.an].e} ${esc(p.name)}</b> · B: <b>${AN[q.an].e} ${esc(q.name)}</b>`}
+const fmtv=(v,u)=>(v<1?String(v):v.toLocaleString('en-GB'))+' '+u;
+function tcard(a,who,color,hide,hl){if(hide)return `<div class="who">${esc(who)}</div><div class="tback">🐾</div><div class="who">B — secret card 🤫</div>`;
+  return `<div class="who">${esc(who)}</div><div class="e">${a.e}</div><h3>${a.k}</h3>${Object.entries(CAT).map(([k,[l,u]])=>`<button class="stat${hl===k?' hl':''}" data-c="${k}" style="width:100%"><span>${l}</span><span class="v">${fmtv(a[k],u)}</span></button>`).join('')}`}
+$('#ttDeal').onclick=()=>{const d=shuffle(ANIMALS);TT.a=d[0];TT.b=d[1];TT.open=false;const [p,q]=ttPlayers();
+  $('#ttA').style.setProperty('--c','#2F8F5B');$('#ttB').style.setProperty('--c','#F2683C');
+  $('#ttA').innerHTML=tcard(TT.a,'A — '+p.name);$('#ttB').innerHTML=tcard(TT.b,'B — '+q.name,'',true);
+  $('#ttSay').innerHTML=`${esc(p.name)}: choose a category and ask! <i>«My ${TT.a.k} is … than your animal?»</i>`};
+$('#ttA').onclick=e=>{const s=e.target.closest('.stat');if(!s||!TT.a||TT.open)return;TT.open=true;const k=s.dataset.c;const [p,q]=ttPlayers();const A=TT.a,B=TT.b;
+  $('#ttA').innerHTML=tcard(A,'A — '+p.name,'',false,k);$('#ttB').innerHTML=tcard(B,'B — '+q.name,'',false,k);
+  const adj=CAT[k][2];const win=A[k]>B[k];const s1=win?`${cap(art(A.k))} is ${adj} than ${art(B.k)}!`:`${cap(art(B.k))} is ${adj} than ${art(A.k)}!`;
+  TT.score[win?0:1]++;$('#ttSay').innerHTML=`🏆 ${esc(s1)} <button class="say" data-say="${esc(s1)}">🔊</button><br><span class="ukx">Скажіть речення разом! Переможець — ${esc(win?p.name:q.name)}.</span>`;speak(s1);reward();
+  TT.turn++;$('#ttScore').textContent=`Cards won — A: ${TT.score[0]} · B: ${TT.score[1]}`;setTimeout(ttTurnRender,300)};
+
+/* ===== 13. BOARD ===== */
+const SQ=[{t:'start'},
+ {t:'cmp',e:'🐘 🐭',q:'Compare: big',a:'An elephant is bigger than a mouse.'},
+ {t:'opp',e:'🐢',q:'The opposite of fast?',a:'slow → slower'},
+ {t:'spell',q:'Spell the -er word: tall',a:'t-a-l-l-e-r'},
+ {t:'up',to:9,q:'🐆 Cheetah run! Say «I\'m faster than a cheetah!» and run to 9.'},
+ {t:'ask',q:'Ask a friend: Are you taller than your mum?',a:"Are you taller than your mum? — Yes, I am. / No, I'm not."},
+ {t:'show',q:'Walk slower than a tortoise! 🐢 (5 seconds)'},
+ {t:'cmp',e:'🦒 🐇',q:'Compare: tall',a:'A giraffe is taller than a rabbit.'},
+ {t:'chance'},
+ {t:'spell',q:'Spell the -er word: big',a:'b-i-g-g-e-r (double g!)'},
+ {t:'opp',e:'😀',q:'The opposite of happy?',a:'sad → sadder'},
+ {t:'cmp',e:'🍴 🥄',q:'Compare: long (a fork and a spoon in your kitchen!)',a:'The fork is longer than the spoon.'},
+ {t:'down',to:6,q:'🐌 Snail trail! Say «Oh no! I\'m slower than a snail!» and go back to 6.'},
+ {t:'ask',q:'Ask a friend: Is your cat bigger than your dog?',a:'Is your cat bigger than your dog?'},
+ {t:'show',q:'Clap faster! Then clap slower! 👏'},
+ {t:'spell',q:'Spell the -er word: happy',a:'h-a-p-p-i-e-r'},
+ {t:'cmp',e:'🐆 🦁',q:'Compare: fast',a:'A cheetah is faster than a lion.'},
+ {t:'chance'},
+ {t:'up',to:23,q:'🐆 Cheetah run! Say «I\'m faster than a cheetah!» and run to 23.'},
+ {t:'opp',e:'🏋️',q:'The opposite of strong?',a:'weak → weaker'},
+ {t:'cmp',e:'🐋 🐘',q:'Compare: big',a:'A whale is bigger than an elephant.'},
+ {t:'ask',q:'Ask a friend: Which is better, summer or winter?',a:'Which is better, summer or winter? — Summer is better!'},
+ {t:'show',q:'Make yourself taller! Then smaller! 🙆'},
+ {t:'spell',q:'Spell the -er word: funny',a:'f-u-n-n-i-e-r'},
+ {t:'down',to:15,q:'🐌 Snail trail! Say «Oh no! I\'m slower than a snail!» and go back to 15.'},
+ {t:'cmp',e:'🍽️ 🥛',q:'Show two plates or glasses from home. Compare: big / small / new / clean',a:'The blue plate is bigger than the white plate.'},
+ {t:'chance'},
+ {t:'ask',q:'Ask a friend: Are you older than your brother or sister?',a:"Are you older than your brother? — Yes, I am. / No, I'm not."},
+ {t:'cmp',e:'🙋 🧑‍🏫',q:'Compare yourself and the teacher: tall',a:'The teacher is taller than me!'},
+ {t:'show',q:'Say a sentence about our team: Who is faster? Who is funnier? 😄',a:'Max is funnier than me!'},
+ {t:'finish'}];
+const LAST=SQ.length-1;
+const CHANCE=[{q:'Compare two things in your room!',a:'My bed is bigger than my chair.'},{q:'Say: Ellie is … than Max. (2 sentences)',a:'Ellie is bigger than Max. Ellie is taller than Max.'},{q:'🥇 Gold medal! Go forward 2.',m:2},{q:'🍌 Banana skin! Go back 2.',m:-2},{q:'Say: Max is … than Ellie. (2 sentences)',a:'Max is smaller than Ellie. Max is faster than Ellie.'},{q:'Spell «better» in the chat!',a:'b-e-t-t-e-r'},{q:'Compare: ice cream and broccoli. Which is better?',a:'Ice cream is better than broccoli!'},{q:'Compare: a stone and a feather (heavy).',a:'A stone is heavier than a feather.'}];
+const TYPES={cmp:{l:'⚖️ Compare!',bg:'#fff',bd:'#2F8F5B'},opp:{l:'🔁 Opposite',bg:'#DDF1FA',bd:'#1C7CA8'},spell:{l:'✏️ Spell it',bg:'#FFF3C9',bd:'#C98F00'},ask:{l:'❓ Ask a friend',bg:'#ECE8FA',bd:'#4F3E9A'},show:{l:'🎭 Show me!',bg:'#FBE1E9',bd:'#D94F70'},chance:{l:'🃏 Chance card',bg:'#FFF3C9',bd:'#F2683C'},up:{l:'🐆 Cheetah run!',bg:'#FFF3C9',bd:'#C98F00'},down:{l:'🐌 Snail trail!',bg:'#FFE3D6',bd:'#C24A20'}};
+const TOK=['🦁','🐒','🐇','🦒','🐘','🐆'];
+let gMode='4',players=[],turn=0,busy=false,chanceCard=null;
+function renderCount(){const hasSq=made().length>=2;if(gMode==='sq'&&!hasSq)gMode='4';
+  $('#gCount').innerHTML=(hasSq?`<button class="cnt${gMode==='sq'?' on':''}" data-n="sq">🐾 Our team (${made().length})</button>`:'')+[2,3,4,5,6].map(n=>`<button class="cnt${gMode===String(n)?' on':''}" data-n="${n}">${n} players</button>`).join('');
+  if(hasSq&&!renderCount.once){renderCount.once=true;gMode='sq';return renderCount()}renderNames()}
+function renderNames(){if(gMode==='sq'){$('#gNames').innerHTML=made().map(m=>`<span class="pname">${AN[m.an].e} <b>${esc(m.name)}</b></span>`).join(' ');return}
+  const n=+gMode;$('#gNames').innerHTML=Array.from({length:n},(_,i)=>`<label class="pname">${TOK[i]} <input value="Player ${i+1}"></label>`).join('')}
+$('#gCount').onclick=e=>{const b=e.target.closest('.cnt');if(!b)return;gMode=b.dataset.n;renderCount()};
+$('#gStart').onclick=()=>{players=gMode==='sq'?made().map(m=>({n:m.name,t:AN[m.an].e,pos:0})):$$('#gNames input').map((inp,i)=>({n:inp.value.trim()||('Player '+(i+1)),t:TOK[i],pos:0}));turn=0;busy=false;
+  $('#gSetup').classList.add('hidden');$('#gPlay').classList.remove('hidden');drawBoard();$('#dice').textContent='🎲'};
+$('#gReset').onclick=()=>{$('#gPlay').classList.add('hidden');$('#gSetup').classList.remove('hidden');renderCount()};
+const ROWS=Math.ceil(SQ.length/6);
+const ICO={start:'🚩',finish:'🥇',cmp:'⚖️',opp:'🔁',spell:'✏️',ask:'❓',show:'🎭',chance:'🃏',up:'🐆',down:'🐌'};
+function drawBoard(){$('#gboard').innerHTML=SQ.map((s,k)=>{const r=Math.floor(k/6),c=r%2===0?k%6:5-k%6;
+    const jm=s.t==='up'?`<span class="jmp">→ ${s.to}</span>`:s.t==='down'?`<span class="jmp">← ${s.to}</span>`:'';
+    const em=s.e?' '+s.e.split(' ')[0]:'';
+    return `<div class="sq t-${s.t}" style="grid-row:${ROWS-r};grid-column:${c+1}"><span class="num">${k===0?'START':k===LAST?'FINISH':k}</span><span class="ico">${ICO[s.t]}${em} ${jm}</span><span class="toks" data-k="${k}"></span></div>`}).join('');placeTokens()}
+function placeTokens(){$$('.toks').forEach(t=>t.innerHTML='');players.forEach((p,i)=>{const t=$(`.toks[data-k="${p.pos}"]`);if(t)t.insertAdjacentHTML('beforeend',`<span class="tok${i===turn?' me':''}" title="${esc(p.n)}">${p.t}</span>`)});
+  if(players.length)$('#gTurn').innerHTML=`Turn: <b>${players[turn].t} ${esc(players[turn].n)}</b>`}
+function move(p,steps,cb){const dir=Math.sign(steps);let left=Math.abs(steps);const iv=setInterval(()=>{if(!left||(dir>0&&p.pos>=LAST)||(dir<0&&p.pos<=0)){clearInterval(iv);cb&&cb();return}p.pos+=dir;left--;placeTokens()},200)}
+$('#gRoll').onclick=()=>{if(busy||!players.length)return;busy=true;const F=['⚀','⚁','⚂','⚃','⚄','⚅'];let k=0;
+  const iv=setInterval(()=>{$('#dice').textContent=F[Math.floor(Math.random()*6)];if(++k>8){clearInterval(iv);const n=1+Math.floor(Math.random()*6);$('#dice').textContent=F[n-1];const p=players[turn];move(p,n,()=>land(p))}},70)};
+function openCard(html,color){$('#gcard').innerHTML=html;$('#gcard').style.setProperty('--c',color);$('#gm').classList.add('open')}
+function land(p){if(p.pos>=LAST){win(p);return}const s=SQ[p.pos];if(s.t==='start'){nextTurn();return}const c=TYPES[s.t];
+  let h=`<div class="gtype" style="background:${c.bg};border:3px solid ${c.bd}">${c.l}</div><div class="ukx" style="margin-top:6px">${p.t} ${esc(p.n)}</div>`;
+  if(s.t==='chance'){chanceCard=CHANCE[Math.floor(Math.random()*CHANCE.length)];h+=`<p class="gq">${esc(chanceCard.q)}</p>`;
+    if(chanceCard.m)h+=`<button class="btn" data-g="cm">OK ${chanceCard.m>0?'🚀':'🐌'}</button>`;
+    else h+=`<div class="gans hidden">💡 ${esc(chanceCard.a)}</div><div class="row c"><button class="btn alt" data-g="show">💡 Example</button><button class="btn" data-g="ok">✅ Done!</button></div>`}
+  else if(s.t==='up'||s.t==='down')h+=`<p class="gq">${esc(s.q)}</p><button class="btn ${s.t==='up'?'':'co'}" data-g="jump">${s.t==='up'?'🐆 Run!':'🐌 Oh no!'}</button>`;
+  else{h+=`${s.e?`<div class="gemo">${s.e}</div>`:''}<p class="gq">${esc(s.q)}</p>`;
+    if(s.t==='show')h+=`${s.a?`<div class="gans hidden">💡 ${esc(s.a)}</div>`:''}<div class="row c">${s.a?'<button class="btn alt" data-g="show">💡 Example</button>':''}<button class="btn" data-g="ok">✅ Done!</button></div>`;
+    else h+=`<div class="gans hidden">✅ ${esc(s.a)}</div><div class="row c"><button class="btn alt" data-g="show">👀 Answer</button><button class="btn" data-g="ok">👍 Correct!</button><button class="btn co" data-g="no">🔁 Not yet: back 1</button></div>`}
+  openCard(h,c.bd)}
+$('#gcard').addEventListener('click',e=>{
+  if(e.target.closest('[data-w]')){players.forEach(p=>p.pos=0);turn=0;busy=false;$('#gm').classList.remove('open');placeTokens();$('#dice').textContent='🎲';return}
+  const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;const p=players[turn];const s=SQ[p.pos];
+  if(g==='show'){const a=$('#gcard .gans');if(a)a.classList.remove('hidden');const t=s.t==='chance'?chanceCard.a:s.a;if(t)speak(t.replace(/…/g,''));return}
+  $('#gm').classList.remove('open');
+  if(g==='ok'){reward();nextTurn()}
+  else if(g==='no')move(p,-1,nextTurn);
+  else if(g==='cm')move(p,chanceCard.m,()=>{if(p.pos>=LAST)win(p);else nextTurn()});
+  else if(g==='jump'){speak(s.t==='up'?"I'm faster than a cheetah!":"Oh no! I'm slower than a snail!");if(s.t==='up')reward();move(p,s.to-p.pos,()=>{if(p.pos>=LAST)win(p);else nextTurn()})}});
+function nextTurn(){turn=(turn+1)%players.length;placeTokens();busy=false}
+function win(p){openCard(`<div class="gemo">🥇</div><h2 style="color:var(--co2)">${p.t} ${esc(p.n)} wins!</h2><p class="uk">Перемога! Але виграли всі, хто сьогодні говорив англійською 😉</p><button class="btn" data-w="again">↺ Play again</button>`,'#FFC93C');reward(3)}
+renderCount();
+
+/* ===== 14. FINAL ===== */
+const CANS=["I can compare two animals: A giraffe is taller than a horse.","I can make -er words: bigger, happier, better.","I can say «than» softly: bigger than.","I can understand the cartoon «Ellie and Max».","I can check a word in a dictionary."];
+$('#lights').innerHTML='<h3 class="t">🪞 How do I feel?</h3>'+CANS.map(c=>`<div class="light"><span>${esc(c)}</span><span class="lb"><button>🔴</button><button>🟡</button><button>🟢</button></span></div>`).join('');
+function renderBadge(){const lv=coins>=90?['🥇','Gold champion']:coins>=45?['🥈','Silver star']:['🥉','Bronze runner'];
+  $('#badge').innerHTML=`<div class="e">${lv[0]}</div><b>${lv[1]}</b><div style="font-weight:700;margin-top:4px">🏅 ${coins}</div>`}
+function renderReadSum(){const d=rec.filter(x=>x!=null);$('#readSum').innerHTML=d.length?`📖 My best reading: <b>${Math.max(...d)}</b> words per minute`+(prevBest?` <span class="ukx">(Lesson 4: ${prevBest})</span>`:''):''}
+function exportText(){return "ANIMAL CHAMPIONS — My Rule Card\n\n"+(rule1?RULE_TXT:'(not filled yet)')+
+  '\n\nOur team:\n'+(made().map(m=>`${m.name}: ${heroLine(m)}`).join('\n')||'—')+
+  '\n\nMy List:\n'+([...myList].map(([a,b])=>a+' — '+b).join('\n')||'—')+'\n\nMy reading record (words per minute): '+rec.map((x,i)=>`Try ${i+1}: ${x??'—'}`).join(', ')+'\n\nMedals: '+coins}
+function showCopy(t){const a=$('#copyArea');a.value=t;a.classList.remove('hidden');a.focus();a.select();toast('Виділи й скопіюй текст')}
+$('#copyBtn').onclick=()=>{const t=exportText();try{navigator.clipboard.writeText(t).then(()=>toast('📋 Copied! / Скопійовано!'),()=>showCopy(t))}catch(e){showCopy(t)}};
+$('#dlBtn').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([exportText()],{type:'text/plain'}));a.download='my-rule-card-comparatives.txt';document.body.appendChild(a);a.click();a.remove()}catch(e){}toast('Якщо файл не завантажився — натисни Copy')};
+
+/* ===== teacher notes ===== */
+const TN=[
+ ['4 хв','Кожна дитина обирає тварину й настрій, ти (або дитина з Remote control) клацаєш і пишеш ім\'я. Дитина каже речення вголос: «Today I\'m a sleepy panda!» Коли збережено двох і більше, з\'являється «Who is bigger?» — перше порівняння «на відчуття». Не пояснюй правило!','Mood chain: «I\'m happy. — I\'m happy and she is sleepy…»'],
+ ['3 хв','Карта: скільки зупинок, медалі спільні. Can-do — вголос хором. Help phrases прочитайте й домовтеся: підказка — лише після прохання англійською. 5 речень «на відчуття» — питай лише «Why?». Останнє речення — думка, підходить будь-яка відповідь.',''],
+ ['5 хв','Повторення уроку 4 (spaced repetition). Navigator називає номер плитки. Хто вгадав — «✅ Guessed!». Потім кожен каже «I can… / I can\'t…» — тисни на його чип (+1 🏅).','Варіант: дитина-ведучий сама відкриває плитки й питає «What is it?»'],
+ ['4 хв','Спершу колода 🦁 Animals: діти називають тварину до перевертання. Потім 📏 Describing words: на звороті — форма -er (поки без правила, лише «послухай»). Кожен додає 2–3 слова в My List.','Mime: дитина показує тварину — інші вгадують «Is it a monkey?»'],
+ ['4 хв','Підписи — самостійно (3-2-1-Send у чат). Протилежності — Remote control дітям по черзі. Memory — якщо є час (або на початку уроку 6).','Opposites ping-pong: ти кажеш «big!» — діти «small!», швидко.'],
+ ['10 хв','Прогноз → перегляд 1 без субтитрів (🙈) → перевір прогноз → перегляд 2 із субтитрами + True/False і Order (по черзі) → Find the word (уся група) → 🎭 Say it! ролями (Ellie — дівчинка, Max — хлопчик, Story — експерт A2). Слабким читачам вмикай 🐢 Slow.','Freeze! Пауза на табличці зі словом — «What\'s the word? Who says it?»'],
+ ['7 хв','Діти клацають -er слова (better теж — «tricky word»!) і than. На THINK питай: «What do we add? What comes after?» Сортування — по одній картці кожному; правило відкривається лише після кошиків (guided discovery). Потім Rule Card разом: експерти ставлять питання-підказки.','Odd one out: bigger · tiger · taller (див. «Ігри»).'],
+ ['5 хв','Пари слів — хором, потім по одному; наголос на слабкому /ə/. Word machine — по черзі. Dictionary detective: поділись екраном, відкрий одне слово в Cambridge Dictionary, покажи UK 🔊 і /ə/ у транскрипції. Кожна дитина отримує одне слово «на перевірку» (можна вдома).','Whisper race: «bigger than» шепотом, потім швидко 3 рази.'],
+ ['7 хв','Перше читання — ти (🔊 Read with me), діти стежать. ✂ Phrases і 🖼 Pictures допомагають повільним читачам, A2 можуть вимкнути. Місії: 🔍 -er words (уся група; пастки tiger, water, after!), 👀 Differences (пари), ✅ Proof (по черзі).','Хто знайшов відмінність, каже: «In the text the ball is red, but in the picture it is yellow.»'],
+ ['3 хв','Замір темпу, як на уроках 2–4: buddy рахує помилки кнопкою «+». Сірий стовпчик — рекорд уроку 4. Хвали за зростання, а не за порівняння з іншими.',''],
+ ['6 хв','«Choose the right word» — самостійно, потім Buddy check у парах (2 речення в чат). Bug hunt — уся група: «OK or a bug? Why?» Фраза-підтримка: «I think it\'s bigger, not more big».',''],
+ ['8 хв','Mystery animal — справжній інформаційний розрив: ніхто, навіть учителька, не знає тварину. Дитина спершу каже питання вголос, потім клацає ❓ Ask. Усі закреслюють тварин. Top cards — пари гравців: A бачить свою картку, обирає категорію, кажуть речення разом.','20 questions без комп\'ютера: дитина загадує тварину, група питає «Is it bigger than a cat?»'],
+ ['7 хв','Гравці — тварини зі с. 1 (кнопка «🐾 Our team»). Кидає Navigator. Неправильна відповідь — «🔁 Not yet: back 1». На 🐆 і 🐌 — обов\'язкові фрази.',''],
+ ['3 хв','Світлофор по кожному can-do (в чат 🔴🟡🟢). Exit ticket — кожен 3 речення. Домашнє: «Animal battle» + 3 слова в My List із перевіркою в словнику. Скопіюйте Rule Card.','']];
+function renderTeacher(){const t=TN[cur]||['','',''];$('#tnPage').innerHTML=`<div class="card" style="box-shadow:none;border:3px solid var(--line)"><p style="margin:0"><span class="time">${t[0]}</span> <b>Сторінка ${cur+1}: ${esc(pages[cur].dataset.title)}</b></p><p>${t[1]}</p>${t[2]?`<p>🎲 <b>Гра:</b> ${t[2]}</p>`:''}</div>`}
+go(0);
+</script>
+</body>
+</html>
